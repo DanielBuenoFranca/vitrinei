@@ -1,3 +1,4 @@
+// @resumo: Tela de login e cadastro (/auth): perfil client/provider/mixed, validação CPF/CNPJ, código de ativação, indicação (ref), recuperação de senha, carteira e plano.
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';

@@ -1,3 +1,4 @@
+// @resumo: Demo do gestor MEI (/mei-acompanhamento): acompanha a solicitação do cliente, execução do técnico, central de qualidade e lucro liberado no caixa; dados fictícios.
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';

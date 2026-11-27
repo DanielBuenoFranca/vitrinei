@@ -1,3 +1,4 @@
+// @resumo: Edge function vini-chat: conversa em streaming SSE com o Vini (modos free e commerce), IA Lovable ou cerebro local no modo economia, dispara vini-brain-learn; usada no ViniConversationModal.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { getAiMode, autoOffOnFailure, logAiSavings } from "../_shared/aiCredits.ts";
 import { streamBrainReply, type BrainMessage } from "../_shared/viniBrain.ts";

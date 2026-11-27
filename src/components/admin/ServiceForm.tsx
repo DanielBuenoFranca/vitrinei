@@ -1,3 +1,4 @@
+// @resumo: Formulário admin (diálogo) de cadastro/edição de Serviço dinâmico: prestador, segmento, preço, produtos vinculados, imagem e duplicidade (dynamic_services).
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

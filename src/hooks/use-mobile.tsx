@@ -1,3 +1,4 @@
+// @resumo: Hook useIsMobile: detecta viewport mobile (largura menor que 768px) via matchMedia e reage a redimensionamento.
 import * as React from "react";
 
 const MOBILE_BREAKPOINT = 768;

@@ -1,3 +1,4 @@
+// @resumo: Edge function delete-user (so Master): exclui um ou varios usuarios e seus dados (providers, estoque, kits, wallets, subscriptions, referrals, profiles); protege o ultimo Master e auto-exclusao.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

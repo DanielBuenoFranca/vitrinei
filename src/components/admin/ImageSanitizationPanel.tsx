@@ -1,3 +1,4 @@
+// @resumo: Painel admin de Sanitização de Imagens: acha itens do catálogo sem imagem e gera/corrige em lote via edge functions sanitize-images e bulk-generate-catalog-images.
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';

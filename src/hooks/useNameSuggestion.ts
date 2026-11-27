@@ -1,3 +1,4 @@
+// @resumo: Hook useNameSuggestion: sugere nomes de produto/servico e detecta duplicados chamando a edge function suggest-name, com debounce de 600ms.
 import { useState, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 

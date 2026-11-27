@@ -1,3 +1,4 @@
+// @resumo: Chip fixo de status do sistema: aparece quando a IA paga está em contingência (OFF) e, para master/admin, mostra o período aberto e a economia de créditos (useAiMode, ai_savings_log).
 /**
  * SystemStatusIndicator V2.1 — chip discreto, fixo no canto direito da tela,
  * verticalmente acima do botão flutuante (+) do menu lateral.

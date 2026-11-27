@@ -1,3 +1,4 @@
+// @resumo: Home do assistente Vini (/): cena 3D, chat com ai-router, busca por voz, atalhos (carteira, radar, indicação, minha loja), ativação de conta e pedido de suporte.
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';

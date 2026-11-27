@@ -1,3 +1,4 @@
+// @resumo: Cerebro local do Vini nas edge functions: think e thinkAsync com topicos estaticos e padroes aprendidos de vini_brain_patterns, streamBrainReply em SSE; usado pelo vini-chat.
 // ─────────────────────────────────────────────────────────────
 // viniBrain — Inteligência local compartilhada do Vini.
 //

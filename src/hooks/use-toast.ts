@@ -1,3 +1,4 @@
+// @resumo: Hook useToast e funcao toast (padrao shadcn/ui): store global com reducer para exibir, atualizar e dispensar notificacoes toast.
 import * as React from "react";
 
 import type { ToastActionElement, ToastProps } from "@/components/ui/toast";

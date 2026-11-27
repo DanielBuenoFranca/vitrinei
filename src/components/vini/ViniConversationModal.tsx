@@ -1,3 +1,4 @@
+// @resumo: Modal Modo Conversar do Vini: texto e voz (Web Speech API), resposta em streaming pela edge function vini-chat, boas-vindas, saída por comando e histórico (vini_conversations).
 /* ──────────────────────────────────────────────────────────
    ViniConversationModal — Modo Conversar humanizado.
    - Texto + voz simultâneos (Web Speech API + input)

@@ -1,3 +1,4 @@
+// @resumo: Motor deterministico de intencao do Vini (classifyMessage): mapeia fala a segmento e tags e cruza com segments, dynamic_services e dynamic_products; usado pelo ai-router.
 // Motor determinístico de intenção do Vini.
 // Mapeia a fala/escrita do usuário a um Segmento + tags e cruza com o
 // estoque (segments / dynamic_services / dynamic_products) via PostgREST.

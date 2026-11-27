@@ -1,3 +1,4 @@
+// @resumo: Edge function create-user (so Master): cria usuario no Auth com e-mail confirmado, role em user_roles, profile e PIN de ativacao em user_activations; chamada pelo AdminPanel e UserForm.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

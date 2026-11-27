@@ -1,3 +1,4 @@
+// @resumo: Botão de coração para favoritar/desfavoritar loja, serviço ou produto (useFavorites), usado em cards e listas.
 import { Heart } from 'lucide-react';
 import { useFavorites, type FavoriteKind } from '@/hooks/useFavorites';
 import { cn } from '@/lib/utils';

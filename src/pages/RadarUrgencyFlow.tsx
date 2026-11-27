@@ -1,3 +1,4 @@
+// @resumo: Fluxo de urgência (/radar-urgencia): radar 3D busca prestadores, mapa com deslocamento, PIN de chegada, avaliação (provider_ratings) e selo; cai em dados fictícios sem providers.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';

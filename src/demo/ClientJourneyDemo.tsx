@@ -1,3 +1,4 @@
+// @resumo: Demo da jornada do cliente (/jornada-cliente): carrinho, agendamento, resumo financeiro, rastreio do técnico, validação e economia, com dados fictícios.
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';

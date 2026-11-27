@@ -1,3 +1,4 @@
+// @resumo: Edge function suggest-tags: sugere de 10 a 20 tags de produtos para um segmento por IA; heuristica local por segmento no modo economia; usada no SegmentForm do admin.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { getAiMode, autoOffOnFailure, logAiSavings } from "../_shared/aiCredits.ts";
 

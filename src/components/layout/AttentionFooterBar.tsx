@@ -1,3 +1,4 @@
+// @resumo: Barra de atenção fixa no rodapé: alerta de débito na carteira com CTA Pagar e Liberar Acesso (/carteira) e dados da assinatura (showAttentionBar do ConversionContext).
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';

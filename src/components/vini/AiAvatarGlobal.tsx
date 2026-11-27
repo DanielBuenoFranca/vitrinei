@@ -1,3 +1,4 @@
+// @resumo: Avatar global do Vini: widget flutuante de chat com busca semântica, sugestões contextuais, resumo de suporte e cards de produto/serviço (mockResults), com estados falando e pensando.
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';

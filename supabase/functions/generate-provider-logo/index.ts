@@ -1,3 +1,4 @@
+// @resumo: Edge function generate-provider-logo: gera logo do prestador por IA de imagem e salva no storage; em modo economia devolve logo SVG de iniciais sem custo.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { getAiMode, autoOffOnFailure, logAiSavings } from "../_shared/aiCredits.ts";

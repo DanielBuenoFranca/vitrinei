@@ -1,3 +1,4 @@
+// @resumo: Hook usePermissions: autorizacao unica; combina matriz PERMISSIONS por papel (can, requirePermission) com paywall de ConversionContext (canWrite, requireWrite).
 import { useAuth } from '@/contexts/AuthContext';
 import { useConversion } from '@/contexts/ConversionContext';
 import { toast } from 'sonner';

@@ -1,3 +1,4 @@
+// @resumo: Seletor de imagem de item (produto, serviço, segmento, kit) com upload para storage e geração por IA via edge function sanitize-images, usado nos formulários admin.
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';

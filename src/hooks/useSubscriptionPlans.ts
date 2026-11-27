@@ -1,3 +1,4 @@
+// @resumo: Hook useSubscriptionPlans: planos de assinatura (Bronze, Prata, Ouro) lidos de site_settings chave subscription_plans, com planos padrao de fallback.
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 

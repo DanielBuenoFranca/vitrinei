@@ -1,3 +1,4 @@
+// @resumo: Barra/carrinho flutuante global: itens de produto e serviço, quantidades, total, saldo restante, ida ao checkout e ao radar de urgência/jornada do cliente (CartContext).
 import { useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';

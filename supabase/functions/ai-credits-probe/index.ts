@@ -1,3 +1,4 @@
+// @resumo: Edge function ai-credits-probe: chamada minima ao gateway Lovable AI para checar creditos (402/429), retorna ok/code/reason; usada pelo hook useAiMode antes de ligar a IA.
 // ai-credits-probe — Disjuntor inteligente.
 // Faz uma chamada mínima na Lovable AI para confirmar que há créditos disponíveis.
 // Retorna { ok: true } se conseguiu resposta válida, ou { ok: false, code, reason } em caso de 402/429/erro.

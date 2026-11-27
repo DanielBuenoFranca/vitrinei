@@ -1,3 +1,4 @@
+// @resumo: Cerebro do Vini no front: saudacao por horario (getGreeting), sugestoes por humor (getRandomMoodSuggestion) e VINI_PERSONA; o Vini nunca diz que e IA.
 /* ──────────────────────────────────────────────────────────
    Vini Brain — contextual greetings + suggestion variations
    Vini é o "braço direito" do usuário no Vitrinei.

@@ -1,3 +1,4 @@
+// @resumo: Edge function list-auth-users (so Master): lista usuarios do Supabase Auth (e-mail, confirmacao, ultimo login) e cria profiles faltantes; chamada pelo AdminPanel e ClearDataDialog.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

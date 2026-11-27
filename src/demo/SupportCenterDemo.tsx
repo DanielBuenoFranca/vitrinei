@@ -1,3 +1,4 @@
+// @resumo: Demo da central de atendimento (/central-atendimento): simula chamado, busca de prestador e cadastro com Vini; lê providers e usa addDynamicEntries; fluxo simulado.
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';

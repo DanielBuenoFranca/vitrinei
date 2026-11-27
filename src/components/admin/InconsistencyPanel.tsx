@@ -1,3 +1,4 @@
+// @resumo: Painel admin de Inconsistências de cadastro: detecta e corrige prestadores, serviços e produtos com dados faltando (providers, dynamic_services, dynamic_products).
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';

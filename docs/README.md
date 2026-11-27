@@ -29,4 +29,4 @@ Estes documentos mapeiam a ideia, registram o que foi decidido e organizam os pl
 
 ## Manutenção do índice
 
-O `INDICE.toon` é mantido à mão (`gerado_por: manual`). Ao criar ou renomear um documento, atualize a linha dele e o campo `total`.
+Há dois índices. O `docs/INDICE.toon` (este diretório) é mantido à mão (`gerado_por: manual`): ao criar ou renomear um documento, atualize a linha dele e o campo `total`. O `INDICE.toon` da **raiz do repositório** indexa o código, é gerado por `node scripts/gerar-indice.mjs` e nunca se edita à mão; os hooks de git e do Claude o mantêm em dia. Para achar código, comece por ele; para achar documento, por este.

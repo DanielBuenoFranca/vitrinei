@@ -1,3 +1,4 @@
+// @resumo: Edge function vini-brain-learn: aprende padroes de conversa do Vini (modo ai ou estatistico local), grava em vini_brain_patterns e vini_brain_signals; chamada pelo vini-chat sem esperar resposta.
 // vini-brain-learn — destila padrões reutilizáveis a partir de conversas reais.
 //
 // Modos:

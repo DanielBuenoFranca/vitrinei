@@ -1,3 +1,4 @@
+// @resumo: Edge function search-product-image: gera foto de produto de catalogo por IA de imagem e salva no storage; em modo economia usa fetch-free-image como fallback.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { getAiMode, autoOffOnFailure, logAiSavings } from "../_shared/aiCredits.ts";
 

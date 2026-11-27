@@ -1,3 +1,4 @@
+// @resumo: Componente que exibe sugestões de nome padronizado e aviso de duplicidade nos formulários admin de produto e serviço (usado com useNameSuggestion).
 import { Badge } from '@/components/ui/badge';
 import { Loader2, Sparkles, AlertTriangle } from 'lucide-react';
 

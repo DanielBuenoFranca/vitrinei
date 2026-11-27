@@ -1,3 +1,4 @@
+// @resumo: Formulário admin (diálogo) de cadastro/edição de Prestador (providers): tipo, segmentos, contato, endereço, CPF/CNPJ e logo; ainda usado em ProviderStorefront (UserForm o substitui no admin).
 import { useState, useEffect, useRef } from 'react';
 import { maskPhone } from '@/lib/masks';
 import { Button } from '@/components/ui/button';

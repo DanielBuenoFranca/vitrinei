@@ -1,3 +1,4 @@
+// @resumo: Modal de Favoritos: lista lojas, serviços e produtos favoritados (useFavorites), com abrir item, remover e limpar tudo.
 import { useNavigate } from 'react-router-dom';
 import { Heart, Store, Wrench, Package, Trash2, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';

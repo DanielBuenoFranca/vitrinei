@@ -1,3 +1,4 @@
+// @resumo: Edge function suggest-name: sugere nomes padronizados de produto/servico e detecta cadastro duplicado por IA; heuristica local no modo economia; usada por useNameSuggestion e AdminPanel.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { getAiMode, autoOffOnFailure, logAiSavings } from "../_shared/aiCredits.ts";
 

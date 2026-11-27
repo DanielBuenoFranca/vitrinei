@@ -1,3 +1,4 @@
+// @resumo: Planos de assinatura (/assinatura): lista os planos bronze/prata/ouro (useSubscriptionPlans), mostra a assinatura ativa e grava a troca na tabela subscriptions.
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';

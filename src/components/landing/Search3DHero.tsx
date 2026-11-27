@@ -1,3 +1,4 @@
+// @resumo: Hero da Landing com busca por texto/voz (microfone), carrossel de segmentos e prestadores em destaque (providers, TopProviderBadge) e avatar do Vini.
 import { useEffect, useState, useRef, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';

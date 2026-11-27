@@ -1,3 +1,4 @@
+// @resumo: Hook useClientCatalog: catalogo real da rota /client (servicos, produtos, prestadores, planos, carteira, assinatura) lido do Supabase, no formato do mockData.
 /**
  * useClientCatalog — single source of truth for the production /client view.
  *

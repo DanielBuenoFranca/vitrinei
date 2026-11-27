@@ -2,6 +2,31 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Regras do time (valem para todo mundo, inclusive o Claude)
+
+1. **Leia o `INDICE.toon` primeiro.** Antes de qualquer grep, glob ou leitura de código, leia `INDICE.toon` na raiz: uma linha por arquivo ou pasta, com tipo, resumo, de quais features depende e quais tabelas, `rpc:` e `fn:` usa. Só procure por grep se o índice não resolveu, e diga qual termo faltou para o arquivo ganhar um `@resumo` melhor. Para produto, decisões e planos, use `docs/INDICE.toon`.
+2. **Toda alteração atualiza o índice.** Arquivo novo, movido, renomeado ou removido: rode `node scripts/gerar-indice.mjs` (`npm run indice`) e inclua `INDICE.toon` no commit. Nunca edite o índice à mão. Arquivo novo leva `// @resumo: <o que faz, com os termos que alguém usaria para achá-lo>` na primeira linha (em `src/features/*` isso é obrigatório e o CI confere com `npm run indice:check`). O hook `pre-commit` regenera o índice e bloqueia arquivo novo sem `@resumo`; um hook do Claude também o regenera após cada Edit/Write.
+3. **Todo commit termina com** `Co-Authored-By: MarcalSPedro <185533268+MarcalSPedro@users.noreply.github.com>`. O hook `commit-msg` acrescenta se faltar. Os hooks ficam em `.githooks/` e são ativados por `npm install` (`prepare` define `core.hooksPath`); se clonou e não rodou, `git config core.hooksPath .githooks`.
+4. **Código novo vai em `src/features/<feature>/`** (estrutura abaixo). Não coloque lógica nova em `src/pages/`.
+
+### Estrutura por feature
+
+```
+src/features/<nome>/
+  index.ts        API pública: só o que outras features podem usar
+  api.ts          ÚNICA camada que chama supabase.from / rpc / functions.invoke
+  hooks.ts        useQuery / useMutation sobre o api.ts (QueryClient já existe em App.tsx)
+  <Nome>Page.tsx  página fina (~300 linhas)
+  components/ lib/  UI e lógica pura da feature (lib/ é a que se testa com Vitest)
+  README.md       1 parágrafo; vira o resumo da pasta no índice
+src/pages/<X>.tsx shim de 1 linha (`export { default } from "@/features/..."`): o Lovable ainda edita o repo e acha as rotas por aqui
+```
+
+- Uma feature só usa outra por `@/features/<x>` (o `index.ts`), nunca por caminho interno; `components/ui` e `lib` não importam de `features`. Comunicação sem import direto: contexto ou `CustomEvent` (como o `vini:open`). O ESLint avisa (`no-restricted-imports`, hoje `warn`; vira `error` por pasta migrada).
+- Supabase fora de `api.ts` é legado a migrar. O que ainda não foi migrado (`pages/`, `components/`, `hooks/`) está em `docs/plano-organizacao-codigo.md` (A3/A4).
+- **Dinheiro não migra ainda:** `WalletPage`, `SubscriptionPage` e checkout só entram em `features/wallet` e `features/subscription` depois da Fase 1 de segurança (`docs/planos/seguranca.md`). Não refatore essas telas, nem RLS, antes disso.
+- Não edite `src/integrations/supabase/*` (gerado pelo Lovable).
+
 ## Visão geral
 
 Vitrinei: plataforma que conecta consumidores a produtores/MEIs/comerciantes locais, com painel de gestão (MEI), app do cliente, painel admin e o assistente "Vini" (IA). Projeto gerado e sincronizado com o Lovable (Vite + React + TS + Tailwind + shadcn/ui, backend Supabase). O arquivo `requisito` (sem extensão, PT-BR) é o documento de alinhamento do produto: módulos, perfis, MVP, regras de indicações/comissões.

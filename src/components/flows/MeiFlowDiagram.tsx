@@ -1,3 +1,4 @@
+// @resumo: Diagrama animado do fluxo do MEI: pedido pelo app, Mini ERP, estoque global, ordem ao fornecedor, fulfillment/entrega e receita creditada; usado nas demos/processos.
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowDown, ArrowRight } from 'lucide-react';

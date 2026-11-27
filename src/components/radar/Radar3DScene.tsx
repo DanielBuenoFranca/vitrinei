@@ -1,3 +1,4 @@
+// @resumo: Cena 3D do Radar de Urgência (react-three-fiber): disco com anéis pulsantes, sweep tipo sonar, pins de prestadores encontrados e zoom para o mapa; fases searching, found e zooming.
 import { Suspense, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Stars, OrbitControls } from '@react-three/drei';

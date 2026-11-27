@@ -1,3 +1,4 @@
+// @resumo: Hook useSpeechRecognition: reconhecimento de voz pt-BR via Web Speech API (ditado do Vini), com transcript, estado listening e fallback sem suporte.
 import { useEffect, useRef, useState, useCallback } from 'react';
 
 /* ──────────────────────────────────────────────────────────

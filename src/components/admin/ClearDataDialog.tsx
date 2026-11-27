@@ -1,3 +1,4 @@
+// @resumo: Diálogo admin de limpeza segura de dados por categoria (prestadores, serviços, produtos, kits, estoque, ai_savings_log, usuários) com pré-visualização e exclusão seletiva.
 /**
  * ClearDataDialog — limpeza segura por categoria.
  * Fluxo:

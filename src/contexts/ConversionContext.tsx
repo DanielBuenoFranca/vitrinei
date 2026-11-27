@@ -1,3 +1,4 @@
+// @resumo: ConversionProvider e useConversion: funil de conversao e paywall; accessLevel (visitor/lead/active) por wallets, subscriptions e profiles, mensagens de site_settings conversion_messages.
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';

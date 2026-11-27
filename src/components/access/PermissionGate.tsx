@@ -1,3 +1,4 @@
+// @resumo: PermissionGate: oculta, bloqueia ou deixa somente leitura o conteúdo conforme a permissão (chave area.feature) do usuário, via usePermissions.
 import { type ReactNode } from 'react';
 import { usePermissions } from '@/hooks/usePermissions';
 import { Lock } from 'lucide-react';

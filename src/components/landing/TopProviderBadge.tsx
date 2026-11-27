@@ -1,3 +1,4 @@
+// @resumo: Selo Melhor Prestador (coroa com gradiente e glow) exibido quando providers.is_top_provider é verdadeiro, em tamanhos xs, sm e md.
 import { Crown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 

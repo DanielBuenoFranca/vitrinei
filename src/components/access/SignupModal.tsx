@@ -1,3 +1,4 @@
+// @resumo: Modal de cadastro/conversão para visitantes (lead): benefícios, bônus e CTA para criar conta ou assinar, aberto pelo AccessGate; usa ConversionContext.
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';

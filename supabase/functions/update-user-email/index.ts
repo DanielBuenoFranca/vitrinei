@@ -1,3 +1,4 @@
+// @resumo: Edge function update-user-email (so Master): altera o e-mail de um usuario no Supabase Auth ja confirmado; chamada pelo AdminPanel e UserForm.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

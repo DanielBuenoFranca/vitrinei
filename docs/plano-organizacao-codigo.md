@@ -6,6 +6,8 @@ Complementa `docs/diagnostico-v1.md` e `docs/resumo-para-daniel.md`. Nada aqui f
 
 > **Executado em 26/11/2026 (só organização, sem mudar comportamento):** git inicializado; `.env` ignorado e `.env.example` criado; `bun.lock`/`bun.lockb` removidos e `package-lock.json` sincronizado; script `typecheck`; código morto removido (9 arquivos, 4 PNGs, 28 `ui/*`, 25 pacotes); 7 páginas de demo movidas para `src/demo/`; 18 componentes soltos agrupados por domínio; `console.log` sem guarda de DEV removidos. **Continua pendente:** `mockData` em `ClientApp`/`useClientCatalog` (A5), `searchData`, `xlsx`, Playwright, `supabase/config.toml` vazio, tipagem (A2), camada de dados (A3), quebra de páginas (A4) e o resto de A6/A7. Lint: 501 problemas (469 erros), eram 506 antes.
 
+> **Em execução desde 27/11/2026 (decisões D12 a D14):** a Etapa 0 criou o `INDICE.toon` gerado (`scripts/gerar-indice.mjs`), os hooks de git (`.githooks/`), os hooks do Claude (`.claude/settings.json`), o CI e as fronteiras de import no ESLint (`warn`). A3 e A4 passam a valer para **todas** as features, menos dinheiro: `wallet` e `subscription` só têm a fronteira (README e `index.ts` vazio) até a Fase 1 de segurança. A ordem dos PRs é `catalog`+`storefront`, `vini`, `admin`, `import`, `landing`/`auth`/`referral`/`radar`/`mei`. A estrutura por feature está descrita no `CLAUDE.md`.
+
 ## Decisões de trabalho
 
 - **Design system (quando começar):** usar o Impeccable para **documentar e consolidar** o sistema atual, preservando a identidade e o escritório 3D do Vini (requisito §18). Sem redesign.

@@ -26,6 +26,9 @@ Dizem respeito a como o dev conduz o trabalho, não ao produto.
 | D09 | Design system com Impeccable fica **adiado** ("ainda não"); só mapear e organizar | conversa de 26/11/2026 |
 | D10 | Segurança e checkout primeiro; organização do código em paralelo só nas frentes que não mexem em dinheiro | conversa de 26/11/2026 |
 | D11 | Quando o design system começar: documentar e consolidar o que existe, sem redesenhar | conversa de 26/11/2026 |
+| D12 | Código organizado em `src/features/<nome>/` (api.ts única camada com Supabase, hooks, página fina, README); migra tudo, menos dinheiro (wallet, assinatura, checkout), que só entra depois da Fase 1 de segurança. Substitui a recomendação "só features novas e tocadas" do plano de organização | conversa de 27/11/2026 |
+| D13 | O Lovable ainda edita o repositório: `src/pages/*` e `App.tsx` ficam como shims que reexportam a feature, e `src/integrations/supabase/*` não é tocado | conversa de 27/11/2026 |
+| D14 | Todo commit leva `Co-Authored-By: MarcalSPedro`; toda alteração atualiza o `INDICE.toon` do projeto (gerado por `scripts/gerar-indice.mjs`); o Claude lê o índice antes de procurar. Impostos por hooks de git, hooks do Claude e CI | conversa de 27/11/2026 |
 
 ## Abertas
 

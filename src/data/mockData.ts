@@ -1,3 +1,4 @@
+// @resumo: Dados fictícios de demo: planos bronze/prata/ouro, serviços, MEIs, produtos, checkEligibility, getContextualProducts, meiDashboard; ClientApp e useClientCatalog ainda importam.
 // Mock data for the demo app
 
 /* ─── PLANOS COM CRÉDITOS ─── */

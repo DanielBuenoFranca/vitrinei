@@ -1,3 +1,4 @@
+// @resumo: Edge function send-activation-email: stub que simula o envio do e-mail com codigo de ativacao (integracao Resend comentada, so retorna success); chamada no AuthPage.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

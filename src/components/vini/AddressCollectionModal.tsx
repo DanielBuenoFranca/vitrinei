@@ -1,3 +1,4 @@
+// @resumo: Modal em que o Vini coleta o endereço do cliente (formulário) e grava no perfil (profiles) para entrega/busca por proximidade.
 import { useState } from 'react';
 import {
   Dialog,

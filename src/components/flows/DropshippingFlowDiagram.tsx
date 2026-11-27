@@ -1,3 +1,4 @@
+// @resumo: Diagrama animado do fluxo Drop-shipping, do fornecedor ao cliente final (catálogo sincronizado, ordem ao fornecedor, entrega direta); usado nas páginas de demo/processos.
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowDown, ArrowRight } from 'lucide-react';

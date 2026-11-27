@@ -1,3 +1,4 @@
+// @resumo: RouteErrorBoundary: ErrorBoundary por rota com auto-retry em falha de chunk (deploy novo) e botão manual de tentar novamente; usado pelo LazyRoute do App.
 // ErrorBoundary em nível de rota com auto-retry e botão manual.
 import React from "react";
 import { AlertTriangle, RefreshCw } from "lucide-react";

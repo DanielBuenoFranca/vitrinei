@@ -1,3 +1,4 @@
+// @resumo: Mapa Leaflet do Radar de Urgência com pins do cliente e do prestador e rota animada de entrega conforme o progresso (react-leaflet).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Polyline, useMap } from 'react-leaflet';
 import L from 'leaflet';

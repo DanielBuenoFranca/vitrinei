@@ -1,3 +1,4 @@
+// @resumo: Overlay leve do radar (anéis concêntricos pulsando e sweep, CSS/SVG) exibido na ViniHome no modo Urgência, com cidade e contagem de itens.
 import { motion, AnimatePresence } from 'framer-motion';
 import { Radar, MapPin } from 'lucide-react';
 import { cn } from '@/lib/utils';

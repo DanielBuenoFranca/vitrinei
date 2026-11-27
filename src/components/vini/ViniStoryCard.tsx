@@ -1,3 +1,4 @@
+// @resumo: Card lúdico do Vini com história rotativa (viniStories) e CTA Indique e Ganhe que abre o fluxo de indicação (referral).
 /* ──────────────────────────────────────────────────────────
    ViniStoryCard — Card lúdico com texto rotativo sobre o Vini
    + CTA "Indique e Ganhe" que entra no fluxo de indicação.

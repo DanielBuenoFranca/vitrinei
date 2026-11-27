@@ -1,3 +1,4 @@
+// @resumo: Estado vazio com o mascote Vini sugerindo o próximo passo (CTA para /admin) quando não há dados reais; usado em ClientApp e painel MEI no lugar de mocks.
 /**
  * EmptyStateVini — friendly empty state with the Vini mascot suggesting
  * what to do when there's no real data yet. Used by ClientApp & MeiPanel

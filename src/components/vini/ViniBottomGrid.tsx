@@ -1,3 +1,4 @@
+// @resumo: Grade de botões compactos (glass holográfico) empilhados no canto inferior esquerdo da ViniHome; recebe itens com ícone, rótulo, badge e estado ativo.
 /* ──────────────────────────────────────────────────────────
    ViniBottomGrid — Botões compactos empilhados a esquerda
    inferior, encostados, sem fundo fosco. Glass holográfico

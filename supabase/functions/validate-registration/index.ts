@@ -1,3 +1,4 @@
+// @resumo: Edge function validate-registration: detecta cadastro duplicado por CPF/CNPJ, e-mail ou telefone (registration_check_view) e devolve conflitos mascarados; chamada no AuthPage.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

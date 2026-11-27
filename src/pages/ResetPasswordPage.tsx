@@ -1,3 +1,4 @@
+// @resumo: Redefinição de senha (/reset-password): link de recuperação ou troca forçada (must_reset_password), com checagem de força da senha e supabase.auth.updateUser.
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';

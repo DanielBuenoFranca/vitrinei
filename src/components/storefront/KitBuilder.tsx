@@ -1,3 +1,4 @@
+// @resumo: Construtor de Kit da vitrine (diálogo): monta kit combinando produtos e serviços dinâmicos com busca e preço, e salva atomicamente via RPC create_kit_acid (kits, kit_items).
 import { useState, useEffect, useMemo } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';

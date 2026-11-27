@@ -1,3 +1,4 @@
+// @resumo: Edge function enrich-import-data: IA preenche campos vazios de linhas de planilha de importacao (segmento, telefone, preco, unidade); em modo economia devolve as linhas sem alterar; usada no ImportPage.
 import { getAiMode, autoOffOnFailure, logAiSavings } from "../_shared/aiCredits.ts";
 
 const corsHeaders = {

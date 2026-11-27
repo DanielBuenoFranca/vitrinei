@@ -1,3 +1,4 @@
+// @resumo: Hook useAiMode: disjuntor de IA (modo on/off, economia de creditos) em site_settings ai_credits_mode, probe ai-credits-probe, ai_savings_log, realtime.
 // Hook global do disjuntor inteligente de IA (V2.1).
 // Regras:
 //  - Modo padrão é OFF (modo economia / contingência).

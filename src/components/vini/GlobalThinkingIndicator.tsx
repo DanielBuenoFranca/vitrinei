@@ -1,3 +1,4 @@
+// @resumo: Indicador global flutuante exibido enquanto o Vini está pensando (isThinking do AiSessionContext).
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAiSession } from '@/contexts/AiSessionContext';
 

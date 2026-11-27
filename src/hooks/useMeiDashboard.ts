@@ -1,3 +1,4 @@
+// @resumo: Hook useMeiDashboard: painel real do MEI (/mei) com estoque, servicos, receita e movimentos de carteira (providers, dynamic_products, wallets); isEmpty se vazio.
 /**
  * useMeiDashboard — real-data version of the legacy `meiDashboard` mock.
  *

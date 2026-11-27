@@ -1,3 +1,4 @@
+// @resumo: Motor de busca semântica local: segmentos e palavras-chave, mapa de linguagem natural, semanticSearch, sugestões contextuais, cache de tags e entradas dinâmicas (dynamic_services/products).
 import {
   Wrench, Heart, Scissors, Home, Car, Monitor, Headphones,
   Stethoscope, GraduationCap, PawPrint, PartyPopper, Cpu, Leaf

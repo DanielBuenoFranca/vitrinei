@@ -1,3 +1,4 @@
+// @resumo: Fonte unica da matriz PERMISSIONS (area.feature por perfil), WRITE_PERMISSIONS (bloqueadas no paywall), AppRole, ProfileType, canDo e resolveProfileType.
 /**
  * CENTRALIZED PERMISSION ARCHITECTURE
  * ===================================

@@ -1,3 +1,4 @@
+// @resumo: Edge function bulk-generate-catalog-images: gera em lote imagens de IA para segments e providers sem imagem (force=true refaz) e sobe no storage; usada no ImageSanitizationPanel.
 // Edge function: gera imagens IA para segmentos e prestadores em lote
 // e faz upload no storage. Idempotente: só gera para itens sem imagem
 // (a menos que `force=true`).

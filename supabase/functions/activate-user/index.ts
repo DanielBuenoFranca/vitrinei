@@ -1,3 +1,4 @@
+// @resumo: Edge function activate-user (so Master/Admin): converte lead em usuario ativo com assinatura, role, wallets, debito, referrals e provider; chamada pelo AdminPanel.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

@@ -1,3 +1,4 @@
+// @resumo: Landing de convite de indicação (/convite/:code): guarda o código ecomei_ref no localStorage e redireciona para /auth?ref; contém a página de benefícios do programa.
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';

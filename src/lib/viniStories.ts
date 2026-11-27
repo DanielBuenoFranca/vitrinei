@@ -1,3 +1,4 @@
+// @resumo: Textos ludicos rotativos sobre o Vini (historias, vantagens cliente/prestador) com CTA de Indique e Ganhe: getRandomStory, getStoryByIndex, STORY_COUNT.
 /* ──────────────────────────────────────────────────────────
    Vini Stories — textos lúdicos rotativos sobre o personagem
    Cada texto termina com um CTA implícito de "Indique e Ganhe".

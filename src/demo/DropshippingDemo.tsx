@@ -1,3 +1,4 @@
+// @resumo: Demo de dropshipping global (/dropshipping): cliente compara produtos de fornecedores do mundo via MEIs locais, compra e rastreia entrega; dados fictícios.
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';

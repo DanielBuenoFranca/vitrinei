@@ -1,3 +1,4 @@
+// @resumo: Edge function sanitize-images: gera ou troca imagem de produto, servico, kit, prestador, segmento e perfil com contexto do banco; IA paga no modo ON, fetch-free-image no OFF.
 // Edge function: saneamento de imagens com inteligência contextual.
 // Enriquece o prompt com dados reais do banco (segmento, tags, prestador, vínculos,
 // descrição) para gerar imagens profissionais, realistas e fiéis ao item.

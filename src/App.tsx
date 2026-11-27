@@ -1,3 +1,4 @@
+// @resumo: Raiz da aplicação Vitrinei: providers (Theme, Auth, Cart, Favorites, QueryClient, Router), ForceResetGuard, AdminRoute e todas as rotas lazy (LazyRoute).
 import { useEffect, lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, Navigate, useLocation } from "react-router-dom";

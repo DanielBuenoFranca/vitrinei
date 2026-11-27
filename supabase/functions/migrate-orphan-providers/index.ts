@@ -1,3 +1,4 @@
+// @resumo: Edge function migrate-orphan-providers (so Master): cria conta Auth, profile e role provider para providers sem user_id (orfaos) e vincula; gera senha temporaria com reset obrigatorio.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

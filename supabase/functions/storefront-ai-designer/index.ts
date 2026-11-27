@@ -1,3 +1,4 @@
+// @resumo: Edge function storefront-ai-designer: chat em streaming do designer de vitrine; IA devolve acoes JSON (apply_change, undo, reset) de cores, banner e contato; fallback manual no modo economia.
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { getAiMode, autoOffOnFailure, logAiSavings } from "../_shared/aiCredits.ts";
 

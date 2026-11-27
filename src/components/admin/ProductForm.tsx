@@ -1,3 +1,4 @@
+// @resumo: Formulário admin (diálogo) de cadastro/edição de Produto dinâmico: prestador, segmento, preço, estoque, tags, imagem e checagem de duplicidade (dynamic_products, check_item_duplicate).
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

@@ -1,3 +1,4 @@
+// @resumo: Central de demos (/demos): lista os cards das demonstrações com dados fictícios (gestão, jornada do cliente, MEI, dropshipping, atendimento) e links de rota.
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';

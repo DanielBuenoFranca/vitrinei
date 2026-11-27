@@ -1,3 +1,4 @@
+// @resumo: Formulário admin unificado de usuário: papel (master, admin, client, provider, mixed), perfil, plano de assinatura e campos de prestador (providers); chama create-user e update-user-email.
 /**
  * UserForm — Cadastro/edição UNIFICADA de usuário.
  * Substitui ProviderForm: quando o papel é 'provider' ou 'mixed',

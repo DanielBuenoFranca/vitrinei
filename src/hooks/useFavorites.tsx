@@ -1,3 +1,4 @@
+// @resumo: FavoritesProvider e hook useFavorites: favoritos do cliente (prestadores, servicos, produtos) persistidos no localStorage (vitrinei.favorites.v1).
 import { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 
 export type FavoriteKind = 'provider' | 'service' | 'product';

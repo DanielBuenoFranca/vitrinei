@@ -1,3 +1,4 @@
+// @resumo: Edge function resend-confirmation (so Master): gera novo link magiclink de confirmacao de e-mail para um usuario; chamada pelo AdminPanel.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

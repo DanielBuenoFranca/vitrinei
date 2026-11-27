@@ -1,3 +1,4 @@
+// @resumo: Camada compartilhada de entendimento de imagem: understandSubject gera query em ingles e termos must/block; scoreCandidate reranqueia candidatos usados por fetch-free-image e sanitize-images.
 // Shared "Vini understanding" layer for image picking.
 // Goal: turn (name + segment + tags + description + linkedNames) into a precise
 // English search query plus must/block term lists used to rerank free-image

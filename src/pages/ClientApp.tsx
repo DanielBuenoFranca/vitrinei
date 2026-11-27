@@ -1,3 +1,4 @@
+// @resumo: App do cliente (/client): catálogo de serviços e produtos por segmento, busca por voz, carrinho com agendamento, elegibilidade por plano, sugestões de IA e suporte.
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';

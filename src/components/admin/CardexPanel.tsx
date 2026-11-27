@@ -1,3 +1,4 @@
+// @resumo: Painel Master Cardex: lista movimentações de estoque (stock_movements) com filtro e ordenação e cria Entrada de Estoque rápida por prestador, produto e custo unitário.
 // CARDEX V2.1 — visão Master de movimentações + criação rápida de Entrada de Estoque.
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";

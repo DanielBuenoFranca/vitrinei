@@ -1,3 +1,4 @@
+// @resumo: Mascaras de input BR (CPF, CNPJ, telefone, moeda, data, CEP, unmask) e helpers lookupCep (ViaCEP) e geocodeAddress (Nominatim).
 /**
  * Input mask utilities for Brazilian formats
  */

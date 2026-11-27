@@ -1,3 +1,4 @@
+// @resumo: Carteira (/carteira): saldo e extrato (wallets, wallet_transactions), indicações e campanha, conversão de crédito (contract_credit), dados bancários e chave PIX.
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';

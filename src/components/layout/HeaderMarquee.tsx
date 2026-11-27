@@ -1,3 +1,4 @@
+// @resumo: Faixa de mensagens rolante (marquee) do cabeçalho, lê as mensagens de site_settings (chave header_marquee) e pausa ao interagir.
 import { useEffect, useState, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useIsMobile } from '@/hooks/use-mobile';

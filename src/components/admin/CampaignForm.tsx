@@ -1,3 +1,4 @@
+// @resumo: Painel admin de Campanhas de indicação e planos: recompensas comprador/vendedor/misto, expiração de convites, indicações, assinaturas e carteira (referral_campaigns, subscription_plans).
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';

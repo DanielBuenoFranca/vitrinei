@@ -1,3 +1,4 @@
+// @resumo: Cenário de fundo da ViniHome (escritório): imagem inteira sem corte, paralaxe por mouse/orientação, vinheta e luz volumétrica no círculo holográfico.
 import { useEffect, useRef, useState } from 'react';
 import officeBg from '@/assets/office-bg.jpg';
 import officeBgMobile from '@/assets/office-bg-mobile.jpg';

@@ -1,3 +1,4 @@
+// @resumo: Skeletons de carregamento por rota (padrão, radar, cardex) usados como fallback do React.lazy/Suspense no LazyRoute do App.
 // Skeletons específicos por rota, usados como fallback do React.lazy/Suspense.
 import { Skeleton } from "@/components/ui/skeleton";
 

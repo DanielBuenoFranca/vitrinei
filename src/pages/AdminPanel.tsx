@@ -1,3 +1,4 @@
+// @resumo: Painel admin (/admin): abas CRM, segmentos, serviços, produtos, unidades, usuários, campanhas, BI, imagens, governança de IA e cardex; edge functions de usuário.
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';

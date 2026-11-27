@@ -1,3 +1,4 @@
+// @resumo: BackgroundJobsProvider e useBackgroundJobs: executa tarefas longas em segundo plano (startJob) com progresso, status e painel flutuante, sobrevivendo a troca de rota.
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Loader2, X, CheckCircle2, AlertTriangle, ExternalLink } from 'lucide-react';

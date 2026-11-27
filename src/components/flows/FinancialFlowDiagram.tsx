@@ -1,3 +1,4 @@
+// @resumo: Diagrama animado do fluxo financeiro do MEI: receitas, despesas, fluxo de caixa e DRE simplificado; usado nas páginas de demo/processos.
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowDown, ArrowRight } from 'lucide-react';

@@ -1,3 +1,4 @@
+// @resumo: AccessGate e useAccessLevel: bloqueia ações por nível de acesso (visitante, lead, assinante), mascara preços (MaskedPrice) e abre SignupModal; usa ConversionContext.
 import { type ReactNode, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';

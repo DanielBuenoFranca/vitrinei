@@ -1,3 +1,4 @@
+// @resumo: Edge function process-sale: processa venda autenticada com split via rpc process_sale_split, valida parcelamento 5x do prestador (auth_split_5x) e registra erro em system_logs.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

@@ -1,3 +1,4 @@
+// @resumo: Painel CRM admin: lista solicitações de itens não encontrados (support_requests), ordenável, com troca de status do atendimento.
 import React, { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';

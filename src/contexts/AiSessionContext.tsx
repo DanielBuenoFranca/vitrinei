@@ -1,3 +1,4 @@
+// @resumo: AiSessionProvider e useAiSession: contexto da sessao com o Vini (tags, segmentos, faixa de preco, localizacao, ultima intencao, isThinking) em sessionStorage.
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 
 export interface AiSessionState {

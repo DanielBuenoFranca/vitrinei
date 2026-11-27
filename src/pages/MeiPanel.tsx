@@ -1,3 +1,4 @@
+// @resumo: Painel de gestão do MEI (/mei): abas dashboard, gestão, estoque, financeiro, serviços e insights, via useMeiDashboard, com gráficos recharts e fluxos.
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';

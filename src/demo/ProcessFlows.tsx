@@ -1,3 +1,4 @@
+// @resumo: Demo estática (/processos) com fluxos de processo dos módulos Mini ERP, dropshipping, marketplace e assinaturas, passo a passo e links para /mei e /client; dados fictícios.
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';

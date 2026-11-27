@@ -1,3 +1,4 @@
+// @resumo: Formulário admin (diálogo) de cadastro/edição de Segmento (segments) com imagem e tags sugeridas por IA via edge function suggest-tags.
 import { useState, useEffect, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

@@ -1,3 +1,4 @@
+// @resumo: Edge function fetch-free-image: busca imagem gratuita (Unsplash, Pixabay, Openverse) com reranking must/block por entendimento do item e salva no storage; fallback do modo economia de IA.
 // Edge function: busca uma imagem profissional gratuita.
 // Agora com reranking por entendimento (must/block) — evita "Couve Flor" virar
 // foto de buquê, "Pão Congelado" virar paisagem nevada, etc.

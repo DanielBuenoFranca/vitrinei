@@ -1,3 +1,4 @@
+// @resumo: Importação em massa (/importar) de planilha com prestadores, serviços e produtos: parsing, detecção de duplicados (CPF/e-mail), enriquecimento por IA e gravação.
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';

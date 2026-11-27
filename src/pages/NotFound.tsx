@@ -1,3 +1,4 @@
+// @resumo: Página 404 (rota coringa): registra no console a rota inexistente acessada e exibe link para voltar à home.
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 

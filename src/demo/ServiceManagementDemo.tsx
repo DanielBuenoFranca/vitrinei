@@ -1,3 +1,4 @@
+// @resumo: Demo de gestão de chamados (/gestao): ordem de serviço do pedido ao pagamento, com despacho de técnico, rastreio e código de validação; dados fictícios.
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';

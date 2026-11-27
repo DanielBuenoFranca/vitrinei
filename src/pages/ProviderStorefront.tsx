@@ -1,3 +1,4 @@
+// @resumo: Vitrine pública do prestador (/loja/:slug): catálogo de serviços e produtos, banners e cores personalizáveis, modo edição, compartilhamento, chat de IA e carrinho.
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';

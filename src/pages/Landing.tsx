@@ -1,3 +1,4 @@
+// @resumo: Tela de busca (/buscar): pesquisa semântica de serviços e produtos com roteamento por IA (ai-router), segmentos, carrinho, favoritos e pedido de suporte.
 import { useState, useEffect, useRef } from 'react';
 import { Textarea } from '@/components/ui/textarea';
 import { useNavigate, useSearchParams } from 'react-router-dom';

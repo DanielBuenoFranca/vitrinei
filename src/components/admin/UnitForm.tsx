@@ -1,3 +1,4 @@
+// @resumo: Formulário admin (diálogo) de cadastro/edição de Unidade de medida (units): nome e rótulo.
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

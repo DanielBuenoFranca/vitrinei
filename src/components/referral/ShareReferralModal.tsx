@@ -1,3 +1,4 @@
+// @resumo: Modal para compartilhar o link de indicação (copiar, WhatsApp, Telegram, e-mail) com texto-modelo de site_settings (referral_share_template) e contagem regressiva de expiração.
 import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';

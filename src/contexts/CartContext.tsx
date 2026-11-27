@@ -1,3 +1,4 @@
+// @resumo: CartProvider e useCart: carrinho do cliente (produtos com quantidade, servicos), totais, credito do cliente, troco/top-up, metodo de pagamento (pix/cartao) e checkout.
 import React, { createContext, useContext, useState, useCallback, useRef, useEffect } from 'react';
 import type { ProductItem } from '@/data/searchData';
 

@@ -1,3 +1,4 @@
+// @resumo: Painel Master de Leads: jornada indicação, cadastro, assinatura paga, primeira compra/venda e bônus liberado, com busca, abas, exportação e exclusão de leads (referrals).
 // Painel Master de Leads — Jornada completa:
 // Indicação → Cadastro → Assinatura paga → 1ª Compra/Venda → Bônus liberado.
 import { useEffect, useState } from "react";

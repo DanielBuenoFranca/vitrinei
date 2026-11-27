@@ -1,3 +1,4 @@
+// @resumo: Botão animado que alterna o tema entre Espacial e Comercial (ThemeContext).
 import { Button } from '@/components/ui/button';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';

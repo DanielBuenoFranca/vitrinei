@@ -1,3 +1,4 @@
+// @resumo: AuthProvider e useAuth: sessao Supabase, profiles e user_roles (roles, isAdmin, isMaster, mustResetPassword), signOut, requireAuth; desloga contas inactive/banned.
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';

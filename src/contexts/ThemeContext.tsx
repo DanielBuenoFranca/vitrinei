@@ -1,3 +1,4 @@
+// @resumo: ThemeProvider e useTheme: tema visual (espacial ou comercial) persistido no localStorage vitrinei-theme, com mapa de temas legados.
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 
 export type ThemeId = 'espacial' | 'comercial';

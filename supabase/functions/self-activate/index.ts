@@ -1,3 +1,4 @@
+// @resumo: Edge function self-activate: ativa a propria conta por e-mail e codigo (user_activations ou profiles.activation_code), confirma e-mail e cria wallets, subscriptions, role e debito inicial; chamada no AuthPage.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

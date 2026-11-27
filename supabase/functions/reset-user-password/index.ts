@@ -1,3 +1,4 @@
+// @resumo: Edge function reset-user-password (so Master): define nova senha de um usuario e marca must_reset_password; erro de senha fraca volta com status 200 e is_weak; chamada pelo AdminPanel.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {

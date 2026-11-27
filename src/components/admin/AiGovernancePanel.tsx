@@ -1,3 +1,4 @@
+// @resumo: Painel admin de Governança de IA (disjuntor inteligente): liga/desliga IA paga, créditos economizados por período e histórico, via useAiMode e ai_savings_log.
 // Painel de Governança de IA V2.1 (Disjuntor Inteligente).
 // - Toggle ON/OFF protegido por probe real na Lovable AI.
 // - Período atual: contagem ao vivo de créditos economizados (zerado SOMENTE quando ligar com sucesso).

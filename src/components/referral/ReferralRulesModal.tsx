@@ -1,3 +1,4 @@
+// @resumo: Modal com as regras de indicação (Indique e Ganhe): bônus de comprador, vendedor e misto, link válido por 24 horas; botão para gerar o link.
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';

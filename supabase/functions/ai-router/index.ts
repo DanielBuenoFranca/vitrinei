@@ -1,3 +1,4 @@
+// @resumo: Edge function ai-router: classifica a intencao da mensagem (chat, search, support, cart, story); intentEngine primeiro, LLM so se confianca baixa e modo IA on; usada por ViniHome e Landing.
 import { getAiMode, autoOffOnFailure, logAiSavings } from "../_shared/aiCredits.ts";
 import { classifyMessage } from "../_shared/intentEngine.ts";
 

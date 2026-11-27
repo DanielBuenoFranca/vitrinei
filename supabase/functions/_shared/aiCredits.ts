@@ -1,3 +1,4 @@
+// @resumo: Helpers compartilhados do toggle Economia de Credito de IA: getAiMode, autoOffOnFailure, logAiSavings, isSavingMode sobre site_settings ai_credits_mode e ai_savings_log.
 // Shared helpers for the global "Economia de Crédito" (AI credit saver) toggle.
 // Reads the site_settings row { key: 'ai_credits_mode', value: { mode: 'on'|'off', auto_off_on_error?: bool } }
 // and exposes:
