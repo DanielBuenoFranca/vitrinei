@@ -1,0 +1,2 @@
+.githooks/* text eol=lf
+scripts/hooks/*.mjs text eol=lf
