@@ -1,1 +1,51 @@
-project_id = "mlhjfxvuuqtgguohtust"
+﻿# @resumo: Config do Supabase LOCAL (CLI 2.x): portas, auth sem confirmação de e-mail, URLs de redirect do app e Inbucket. project_id vitrinei-local, nunca o da nuvem.
+# Configuração do Supabase LOCAL (CLI 2.x, `npm run local:up`).
+# O project_id é só o nome dos containers e volumes locais. Não é o id do projeto na nuvem:
+# misturar os dois faria `supabase link`/`db push` apontar para os dados reais por engano.
+# O que não está aqui usa o padrão da CLI.
+project_id = "vitrinei-local"
+
+[api]
+enabled = true
+port = 54321
+
+[db]
+port = 54322
+major_version = 17
+
+[studio]
+enabled = true
+port = 54323
+
+# Caixa de e-mail de teste (confirmação de cadastro, reset de senha). Abre em http://127.0.0.1:54324
+[local_smtp]
+enabled = true
+port = 54324
+
+[storage]
+enabled = true
+
+[auth]
+enabled = true
+# O app roda em http://localhost:8080 (container web) e, no Android, em http://localhost (WebView do Capacitor).
+site_url = "http://localhost:8080"
+additional_redirect_urls = [
+  "http://localhost:8080",
+  "http://localhost:8080/reset-password",
+  "http://127.0.0.1:8080",
+  "http://localhost:8081",
+  "http://localhost",
+]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+# Sem confirmação obrigatória no local, para testar o cadastro sem abrir o Inbucket.
+enable_confirmations = false
+
+[edge_runtime]
+enabled = true
+
+# Sem analytics local: evita subir mais containers e uma porta a mais.
+[analytics]
+enabled = false

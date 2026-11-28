@@ -1,2 +1,3 @@
 #!/bin/sh
+# @resumo: Hook pre-commit do git (ativo por core.hooksPath): regenera o INDICE.toon e bloqueia arquivo novo sem @resumo, via scripts/hooks/pre-commit.mjs.
 node scripts/hooks/pre-commit.mjs

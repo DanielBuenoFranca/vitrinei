@@ -1,9 +1,9 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 // @resumo: Gera o INDICE.toon da raiz (mapa do código: arquivo, tipo, resumo, dependências entre features e tabelas usadas).
 //
 // Uso:
 //   node scripts/gerar-indice.mjs                      grava INDICE.toon
-//   node scripts/gerar-indice.mjs --check              falha se o INDICE.toon está desatualizado ou se src/features tem arquivo sem @resumo
+//   node scripts/gerar-indice.mjs --check              falha se o INDICE.toon está desatualizado ou se src/features ou a infra tem arquivo sem @resumo
 //   node scripts/gerar-indice.mjs --exigir a.ts b.ts   grava e falha se algum desses arquivos (novos) não tem @resumo
 //
 // Como cada linha é montada:
@@ -42,7 +42,33 @@ function listar(dir) {
   return out;
 }
 
+// Infra: arquivos na raiz (Dockerfile, compose, nginx, capacitor), scripts/, .githooks/, workflows e config do Supabase.
+// Comentário `# @resumo:` ou `// @resumo:` na primeira linha. android/ e ios/ (gerados pelo Capacitor) ficam de fora.
+const INFRA_RAIZ = /^(Dockerfile(\.\w+)?|docker-compose(\.\w+)?\.ya?ml|nginx\.conf|capacitor\.config\.ts)$/;
+const INFRA_PASTAS = ["scripts", ".githooks", ".github/workflows"];
+function ehInfra(rel) {
+  return (
+    ehInfraDaRaiz(rel) ||
+    INFRA_PASTAS.some((p) => rel.startsWith(`${p}/`)) ||
+    rel === "supabase/config.toml"
+  );
+}
+function ehInfraDaRaiz(rel) {
+  return !rel.includes("/") && INFRA_RAIZ.test(rel);
+}
+function arquivosDeInfra() {
+  const raiz = readdirSync(RAIZ)
+    .filter((n) => ehInfraDaRaiz(n))
+    .map((n) => join(RAIZ, n));
+  return [
+    ...raiz,
+    ...INFRA_PASTAS.flatMap((p) => listar(join(RAIZ, p))),
+    join(RAIZ, "supabase", "config.toml"),
+  ].filter((abs) => existsSync(abs));
+}
+
 function tipoDe(rel) {
+  if (ehInfra(rel)) return "infra";
   if (rel.startsWith("supabase/functions/_shared/")) return "edge-compartilhado";
   if (rel.startsWith("supabase/functions/")) return "edge-function";
   if (rel.startsWith("src/pages/")) return "pagina";
@@ -103,9 +129,10 @@ function montar() {
   const fontes = [
     ...listar(join(RAIZ, "src")),
     ...listar(join(RAIZ, "supabase", "functions")),
+    ...arquivosDeInfra(),
   ]
     .map((abs) => aPosix(relative(RAIZ, abs)))
-    .filter((rel) => EXT_CODIGO.has(extname(rel)))
+    .filter((rel) => EXT_CODIGO.has(extname(rel)) || ehInfra(rel))
     .filter((rel) => !IGNORAR.some((re) => re.test(rel)))
     .filter((rel) => !GRUPOS.some((g) => rel.startsWith(g.caminho)))
     .sort();
@@ -185,9 +212,9 @@ if (args[0] === "--check") {
     console.error("INDICE.toon está desatualizado. Rode: node scripts/gerar-indice.mjs");
     erro = true;
   }
-  const obrigatorios = faltando.filter((f) => f.startsWith("src/features/"));
+  const obrigatorios = faltando.filter((f) => f.startsWith("src/features/") || ehInfra(f));
   if (obrigatorios.length) {
-    console.error("Arquivos de src/features sem `// @resumo: ...` na primeira linha:\n  " + obrigatorios.join("\n  "));
+    console.error("Arquivos de src/features e de infra sem `@resumo: ...` na primeira linha:\n  " + obrigatorios.join("\n  "));
     erro = true;
   }
   process.exit(erro ? 1 : 0);

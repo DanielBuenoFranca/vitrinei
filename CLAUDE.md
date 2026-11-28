@@ -33,6 +33,7 @@ Vitrinei: plataforma que conecta consumidores a produtores/MEIs/comerciantes loc
 
 ## Comandos
 
+- **Ambiente local em containers** (guia em `docs/planos/local-e-app.md`): `npm run local:up` sobe o Supabase local (Docker, pelas migrations), faz o seed fictício e sobe o container `web` em http://localhost:8080; `local:down`, `local:reset`, `local:logs`, `local:status`, `local:functions`. Perfil nuvem só com `-- --perfil nuvem --sim-nuvem` (escreve em dados reais). Usuários de teste: `master@`, `admin@`, `produtor@`, `cliente@`, `misto@vitrinei.local`, senha `Vitrinei#local1`. Sem `LOVABLE_API_KEY` o Vini usa só o motor determinístico; login com Google não funciona no local. Nunca rode `supabase link`/`db push` daqui (o `project_id` do `config.toml` é `vitrinei-local` de propósito).
 - `npm run dev` — Vite na porta 8080
 - `npm run build` / `npm run build:dev` / `npm run preview`
 - `npm run lint` — ESLint

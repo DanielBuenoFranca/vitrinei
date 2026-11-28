@@ -22,3 +22,13 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Ambientes locais
+.env
+.env.local
+.env.nuvem
+.env.android
+supabase/functions/.env.local
+supabase/.branches
+supabase/.temp
+dist-app

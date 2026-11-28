@@ -1,3 +1,4 @@
+# @resumo: CI do GitHub Actions: índice em dia, typecheck, lint (não bloqueante até zerar o baseline), testes e build a cada PR.
 name: CI
 
 on:

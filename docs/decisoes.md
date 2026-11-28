@@ -1,4 +1,4 @@
-# Registro de decisões
+﻿# Registro de decisões
 
 Neste documento, "usuário" é quem usa o app e "dev" é o dev responsável pela análise. Data: 26/11/2026.
 
@@ -29,6 +29,9 @@ Dizem respeito a como o dev conduz o trabalho, não ao produto.
 | D12 | Código organizado em `src/features/<nome>/` (api.ts única camada com Supabase, hooks, página fina, README); migra tudo, menos dinheiro (wallet, assinatura, checkout), que só entra depois da Fase 1 de segurança. Substitui a recomendação "só features novas e tocadas" do plano de organização | conversa de 27/11/2026 |
 | D13 | O Lovable ainda edita o repositório: `src/pages/*` e `App.tsx` ficam como shims que reexportam a feature, e `src/integrations/supabase/*` não é tocado | conversa de 27/11/2026 |
 | D14 | Todo commit leva `Co-Authored-By: MarcalSPedro`; toda alteração atualiza o `INDICE.toon` do projeto (gerado por `scripts/gerar-indice.mjs`); o Claude lê o índice antes de procurar. Impostos por hooks de git, hooks do Claude e CI | conversa de 27/11/2026 |
+| D15 | Ambiente local em containers com dois perfis: `local` (padrão, Supabase completo em Docker pelas migrations, com seed fictício) e `nuvem` (opcional, só com `--sim-nuvem`, escreve em dados reais) | conversa de 27/11/2026 |
+| D16 | O app vira aplicativo nativo com Capacitor (não PWA), Android primeiro; iOS depois, num Mac | conversa de 27/11/2026 |
+| D17 | `project_id` do `supabase/config.toml` é `vitrinei-local` (não o do projeto real) e a CLI do Supabase fica fixada na série 2.x como devDependency | implementação de 27/11/2026 |
 
 ## Abertas
 

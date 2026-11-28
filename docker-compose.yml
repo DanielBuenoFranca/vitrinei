@@ -1,0 +1,37 @@
+# @resumo: Compose do frontend: serviço web (Vite com hot reload, porta 8080) e web-prod (nginx, profile preview, porta 8081). O Supabase local sobe pela CLI (npm run local:up).
+#
+# Sempre com --env-file (o script scripts/local/up.mjs já faz isso):
+#   docker compose --env-file .env.local up -d web
+# As VITE_* vêm desse arquivo: .env.local (perfil local) ou .env.nuvem (perfil nuvem).
+name: vitrinei
+
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "8080:8080"
+    environment:
+      VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:?rode npm run local:up (gera .env.local)}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:?rode npm run local:up (gera .env.local)}
+      VITE_SUPABASE_PROJECT_ID: ${VITE_SUPABASE_PROJECT_ID:-local}
+      # Bind mount no Windows não propaga eventos de arquivo: sem isto o hot reload não dispara.
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./index.html:/app/index.html
+    restart: unless-stopped
+
+  web-prod:
+    profiles: ["preview"]
+    build:
+      context: .
+      target: prod
+      args:
+        VITE_SUPABASE_URL: ${VITE_SUPABASE_URL:?rode npm run local:up (gera .env.local)}
+        VITE_SUPABASE_PUBLISHABLE_KEY: ${VITE_SUPABASE_PUBLISHABLE_KEY:?rode npm run local:up (gera .env.local)}
+        VITE_SUPABASE_PROJECT_ID: ${VITE_SUPABASE_PROJECT_ID:-local}
+    ports:
+      - "8081:80"

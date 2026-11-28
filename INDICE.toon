@@ -1,8 +1,20 @@
 gerado_por: scripts/gerar-indice.mjs (não editar à mão; rode `node scripts/gerar-indice.mjs`)
 descricao: "Mapa do código do Vitrinei. Uma linha por arquivo ou pasta. Listas separadas por \";\". depende = outras features importadas. tabelas = tabelas do banco (.from), rpc:<função SQL> e fn:<edge function> usadas. Resumo vazio = arquivo ainda sem @resumo."
-total: 131
-modulos[131]{caminho,tipo,resumo,depende,tabelas}:
+total: 144
+modulos[144]{caminho,tipo,resumo,depende,tabelas}:
+  .githooks/commit-msg,infra,"Hook commit-msg do git (ativo por core.hooksPath): acrescenta o trailer Co-Authored-By de MarcalSPedro via scripts/hooks/commit-msg.mjs.",,
+  .githooks/pre-commit,infra,"Hook pre-commit do git (ativo por core.hooksPath): regenera o INDICE.toon e bloqueia arquivo novo sem @resumo, via scripts/hooks/pre-commit.mjs.",,
+  .github/workflows/ci.yml,infra,"CI do GitHub Actions: índice em dia, typecheck, lint (não bloqueante até zerar o baseline), testes e build a cada PR.",,
+  Dockerfile,infra,"Imagem Docker do frontend em 4 estágios: deps, dev (Vite com hot reload na 8080), build (VITE_* por ARG) e prod (nginx servindo dist com fallback SPA).",,
+  docker-compose.yml,infra,"Compose do frontend: serviço web (Vite com hot reload, porta 8080) e web-prod (nginx, profile preview, porta 8081). O Supabase local sobe pela CLI (npm run local:up).",,
   docs/INDICE.toon,docs,"Índice dos documentos de produto, decisões e planos (mantido à mão, com sinônimos). Consulte depois deste índice quando a pergunta for de produto ou de plano.",,
+  nginx.conf,infra,"Config do nginx do container prod: fallback SPA para o BrowserRouter, cache longo em /assets e index.html sem cache.",,
+  scripts/gerar-indice.mjs,infra,"Gera o INDICE.toon da raiz (mapa do código: arquivo, tipo, resumo, dependências entre features e tabelas usadas).",,fn:x;rpc:x;x
+  scripts/hooks/claude-sessao.mjs,infra,"Hook SessionStart do Claude Code: lembra as regras do time (ler INDICE.toon primeiro, atualizar o índice, trailer de co-autor) e avisa se o índice está velho.",,
+  scripts/hooks/commit-msg.mjs,infra,"Hook commit-msg do git: garante o trailer Co-Authored-By de MarcalSPedro em todo commit.",,
+  scripts/hooks/pre-commit.mjs,infra,"Hook pre-commit do git: regenera o INDICE.toon, inclui no commit e exige @resumo nos arquivos novos.",,
+  scripts/local/seed.mjs,infra,"Seed do Supabase local com dados FICTÍCIOS: usuários de teste por papel (master, admin, produtor, cliente, misto), 1 produtor, produtos e serviços. Idempotente.",,dynamic_products;dynamic_services;profiles;providers;user_roles
+  scripts/local/up.mjs,infra,"CLI do ambiente local (npm run local:*): sobe/derruba o Supabase local (Docker, pela CLI) e o container web; perfis local e nuvem; reset e seed fictício.",,
   src/App.tsx,outro,"Raiz da aplicação Vitrinei: providers (Theme, Auth, Cart, Favorites, QueryClient, Router), ForceResetGuard, AdminRoute e todas as rotas lazy (LazyRoute).",,
   src/components/access/AccessGate.tsx,componente,"AccessGate e useAccessLevel: bloqueia ações por nível de acesso (visitante, lead, assinante), mascara preços (MaskedPrice) e abre SignupModal; usa ConversionContext.",,
   src/components/access/PermissionGate.tsx,componente,"PermissionGate: oculta, bloqueia ou deixa somente leitura o conteúdo conforme a permissão (chave area.feature) do usuário, via usePermissions.",,
@@ -103,6 +115,7 @@ modulos[131]{caminho,tipo,resumo,depende,tabelas}:
   src/pages/SubscriptionPage.tsx,pagina,"Planos de assinatura (/assinatura): lista os planos bronze/prata/ouro (useSubscriptionPlans), mostra a assinatura ativa e grava a troca na tabela subscriptions.",,subscriptions
   src/pages/ViniHome.tsx,pagina,"Home do assistente Vini (/): cena 3D, chat com ai-router, busca por voz, atalhos (carteira, radar, indicação, minha loja), ativação de conta e pedido de suporte.",,fn:ai-router;fn:self-activate;profiles;providers;subscriptions;support_requests
   src/pages/WalletPage.tsx,pagina,"Carteira (/carteira): saldo e extrato (wallets, wallet_transactions), indicações e campanha, conversão de crédito (contract_credit), dados bancários e chave PIX.",,profiles;referral_campaigns;referrals;rpc:contract_credit;subscriptions;wallet_transactions;wallets
+  supabase/config.toml,infra,"Config do Supabase LOCAL (CLI 2.x): portas, auth sem confirmação de e-mail, URLs de redirect do app e Inbucket. project_id vitrinei-local, nunca o da nuvem.",,
   supabase/functions/_shared/aiCredits.ts,edge-compartilhado,"Helpers compartilhados do toggle Economia de Credito de IA: getAiMode, autoOffOnFailure, logAiSavings, isSavingMode sobre site_settings ai_credits_mode e ai_savings_log.",,
   supabase/functions/_shared/imageUnderstanding.ts,edge-compartilhado,"Camada compartilhada de entendimento de imagem: understandSubject gera query em ingles e termos must/block; scoreCandidate reranqueia candidatos usados por fetch-free-image e sanitize-images.",,
   supabase/functions/_shared/intentEngine.ts,edge-compartilhado,"Motor deterministico de intencao do Vini (classifyMessage): mapeia fala a segmento e tags e cruza com segments, dynamic_services e dynamic_products; usado pelo ai-router.",,
