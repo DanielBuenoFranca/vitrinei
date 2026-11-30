@@ -1,0 +1,121 @@
+/* LAYOUT — topbar, sidebar com scroll-spy, conteúdo, grades */
+
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: var(--space-3);
+  height: var(--topbar-h);
+  padding: 0 var(--space-4);
+  background: hsl(var(--glass-bg));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid hsl(var(--glass-border));
+}
+
+.brand {
+  display: flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-display); font-weight: 700; font-size: var(--step-1);
+  color: hsl(var(--foreground)); text-decoration: none; white-space: nowrap;
+}
+.brand-mark {
+  display: grid; place-items: center;
+  width: 1.9rem; height: 1.9rem; border-radius: 0.6rem;
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  color: hsl(var(--primary-foreground)); font-size: 1rem;
+}
+.brand small { font-weight: 500; color: hsl(var(--muted-foreground)); }
+
+.topbar-spacer { flex: 1; }
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  max-width: calc(var(--sidebar-w) + var(--content-w) + 4rem);
+  margin: 0 auto;
+}
+
+.sidebar {
+  position: sticky; top: var(--topbar-h);
+  align-self: start;
+  height: calc(100vh - var(--topbar-h));
+  overflow-y: auto;
+  padding: var(--space-5) var(--space-3) var(--space-6) var(--space-4);
+  border-right: 1px solid hsl(var(--border));
+  scrollbar-width: thin;
+}
+.sidebar h2 {
+  margin: 0 0 var(--space-3) var(--space-3);
+  font-family: var(--font-body); font-size: var(--step--1); font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: hsl(var(--muted-foreground));
+}
+.nav-list { list-style: none; margin: 0; padding: 0; }
+.nav-list li { margin: 0; }
+.nav-list a {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: 0.5rem var(--space-3);
+  border-radius: var(--radius-sm);
+  color: hsl(var(--muted-foreground)); text-decoration: none;
+  font-size: var(--step-0);
+  border-left: 2px solid transparent;
+}
+.nav-list a:hover { background: hsl(var(--secondary)); color: hsl(var(--foreground)); }
+.nav-list a[aria-current="true"] {
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--foreground));
+  border-left-color: hsl(var(--primary));
+  font-weight: 600;
+}
+.nav-num {
+  flex: none; min-width: 1.6rem;
+  font-family: var(--font-mono); font-size: var(--step--1);
+  color: hsl(var(--link));
+}
+
+main { min-width: 0; padding: var(--space-6) var(--space-5) var(--space-8); }
+
+.secao { padding-bottom: var(--space-7); }
+.secao + .secao { border-top: 1px solid hsl(var(--border)); padding-top: var(--space-7); }
+.secao-cab { margin-bottom: var(--space-5); }
+.secao-num {
+  display: inline-block; margin-bottom: var(--space-2);
+  font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.1em;
+  color: hsl(var(--link)); text-transform: uppercase;
+}
+.secao-lead { font-size: var(--step-1); color: hsl(var(--muted-foreground)); max-width: 62ch; }
+
+.grid { display: grid; gap: var(--space-4); }
+/* sem isso, uma tabela larga dentro de um item da grade estica a coluna e a página inteira */
+.grid > *, .calc > *, .shell > main { min-width: 0; }
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); }
+.stack > * + * { margin-top: var(--space-4); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+.topbar .menu-btn { display: none; } /* "topbar" no seletor: .btn (components.css) vem depois e teria precedência */
+.grid-3x { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 40rem) { .grid-3x { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (max-width: 62rem) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .topbar .menu-btn { display: inline-flex; }
+  .sidebar {
+    position: fixed; z-index: 35; inset: var(--topbar-h) auto 0 0;
+    width: min(20rem, 88vw); height: auto;
+    background: hsl(var(--popover));
+    transform: translateX(-102%);
+    visibility: hidden; /* fechado: fora da ordem de tabulação e do leitor de tela */
+    transition: transform 0.25s var(--ease), visibility 0.25s;
+    box-shadow: var(--shadow);
+  }
+  body[data-nav-open] .sidebar { transform: none; visibility: visible; }
+  body[data-nav-open]::after {
+    content: ""; position: fixed; inset: var(--topbar-h) 0 0 0; z-index: 30;
+    background: hsl(222 40% 3% / 0.55);
+  }
+  main { padding: var(--space-5) var(--space-4) var(--space-7); }
+}
+
+@media (max-width: 40rem) {
+  .brand small, .topbar .btn kbd, .rot { display: none; }
+  .topbar { gap: var(--space-2); padding: 0 var(--space-3); }
+}

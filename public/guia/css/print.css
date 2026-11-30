@@ -1,0 +1,23 @@
+/* IMPRESSÃO — fundo claro, sem navegação, tabelas completas */
+@media print {
+  :root, [data-theme] {
+    --background: 0 0% 100%; --foreground: 0 0% 8%; --card: 0 0% 100%; --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 30%; --border: 0 0% 78%; --secondary: 0 0% 92%; --secondary-foreground: 0 0% 8%;
+    --link: 200 80% 25%; --popover: 0 0% 100%; --glass-bg: 0 0% 100%; --glass-border: 0 0% 78%;
+    --st-ok: 152 65% 22%; --st-warn: 32 95% 25%; --st-bad: 0 72% 35%; --st-info: 195 80% 24%;
+    --st-demo: 285 55% 35%; --st-muted: 215 15% 30%;
+  }
+  body { background: #fff; font-size: 10.5pt; }
+  .topbar, .sidebar, .filtros, .toast, dialog, .menu-btn, .skip { display: none !important; }
+  .shell { display: block; max-width: none; }
+  main { padding: 0; }
+  .secao { break-before: page; border: 0 !important; padding-top: 0 !important; }
+  .secao:first-of-type { break-before: auto; }
+  .card, .callout, details { break-inside: avoid; box-shadow: none; }
+  .tabela-wrap { max-height: none; overflow: visible; }
+  table.tab thead th { position: static; }
+  table.tab tr { break-inside: avoid; }
+  details > .det-corpo { display: block; }
+  a { color: inherit; text-decoration: none; }
+  .stat-n, .hero h1 em { background: none; color: hsl(200 80% 25%); -webkit-text-fill-color: initial; }
+}

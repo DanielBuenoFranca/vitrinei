@@ -14,6 +14,8 @@ Estes documentos mapeiam a ideia, registram o que foi decidido e organizam os pl
 6. `resumo-para-daniel.md`: texto pensado para o Daniel (dono do projeto).
 7. `plano-organizacao-codigo.md`: organização do código e design system (a parte do Impeccable está adiada).
 
+8. `planos/gestao-29-11/README.md`: os 8 documentos do Daniel (25 a 28/11/2026) e o guia que os compila, aberto no app em `/guia` (pública).
+
 ## Fontes brutas
 
 `conversas-e-ideias` (requisito e recorte da v1) e `contexto.md` (tabela-resumo da avaliação do código) vieram do dev responsável e **não devem ser editados**. O `contexto.md` cita "ver abaixo" para a segurança, mas termina sem essa seção; o conteúdo está em `planos/seguranca.md` e em `resumo-para-daniel.md`.

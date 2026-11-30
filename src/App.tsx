@@ -46,6 +46,7 @@ const WalletPage = lazy(() => import("./pages/WalletPage.tsx"));
 const SubscriptionPage = lazy(() => import("./pages/SubscriptionPage.tsx"));
 const ImportPage = lazy(() => import("./pages/ImportPage.tsx"));
 const RadarUrgencyFlow = lazy(() => import("./pages/RadarUrgencyFlow.tsx"));
+const Guia = lazy(() => import("./pages/Guia.tsx"));
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: false } },
@@ -128,6 +129,7 @@ const App = () => {
           <Route path="/admin" element={<AdminRoute><LazyRoute fallback={<CardexSkeleton />}><AdminPanel /></LazyRoute></AdminRoute>} />
           <Route path="/loja/:slug" element={<LazyRoute><ProviderStorefront /></LazyRoute>} />
           <Route path="/radar-urgencia" element={<ForceResetGuard><LazyRoute fallback={<RadarSkeleton />}><RadarUrgencyFlow /></LazyRoute></ForceResetGuard>} />
+          <Route path="/guia" element={<LazyRoute><Guia /></LazyRoute>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         <AttentionFooterBar />

@@ -1,0 +1,124 @@
+/* ═══════════════════════════════════════════════════════════════
+   TOKENS — design system do Vitrinei (espelha src/index.css)
+   Todas as cores em HSL, sem o hsl(): use hsl(var(--x)) ou hsl(var(--x) / .2).
+   Tema padrão: ESPACIAL (escuro, ciano/magenta neon). Alternativo: COMERCIAL (claro).
+   Os tokens "--st-*" e "--link" são extras deste guia: variantes de texto com
+   contraste AA para os dois temas (o primário claro do app não passa em texto pequeno).
+   ═══════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="espacial"] {
+  color-scheme: dark;
+
+  --background: 222 35% 5%;
+  --foreground: 200 30% 92%;
+  --card: 224 30% 9%;
+  --card-foreground: 200 25% 95%;
+  --popover: 224 35% 7%;
+  --popover-foreground: 200 25% 95%;
+  --primary: 188 100% 55%;
+  --primary-foreground: 222 40% 6%;
+  --secondary: 224 25% 14%;
+  --secondary-foreground: 200 25% 92%;
+  --muted: 224 20% 14%;
+  --muted-foreground: 215 20% 68%;
+  --accent: 310 100% 65%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 80% 60%;
+  --border: 220 25% 20%;
+  --input: 220 25% 16%;
+  --ring: 188 100% 55%;
+
+  --success: 152 80% 50%;
+  --warning: 45 100% 60%;
+
+  --glass-bg: 224 35% 10% / 0.62;
+  --glass-border: 188 100% 55% / 0.18;
+  --nebula-1: 280 90% 25%;
+  --nebula-2: 200 90% 25%;
+
+  /* extras do guia */
+  --link: 188 100% 66%;
+  --on-fill: 222 40% 6%;
+  --fill: 188 100% 55%;
+  --st-ok: 152 80% 62%;
+  --st-warn: 45 100% 66%;
+  --st-bad: 0 90% 72%;
+  --st-info: 188 100% 68%;
+  --st-demo: 310 100% 76%;
+  --st-muted: 215 20% 72%;
+  --shadow: 0 10px 40px -12px hsl(222 60% 2% / 0.7);
+}
+
+[data-theme="comercial"] {
+  color-scheme: light;
+
+  --background: 210 30% 97%;
+  --foreground: 220 30% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 220 30% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 30% 15%;
+  --primary: 195 70% 45%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 25% 92%;
+  --secondary-foreground: 220 30% 18%;
+  --muted: 210 20% 94%;
+  --muted-foreground: 215 15% 38%;
+  --accent: 200 60% 55%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --border: 214 20% 84%;
+  --input: 214 20% 88%;
+  --ring: 195 70% 45%;
+
+  --success: 152 60% 42%;
+  --warning: 38 92% 50%;
+
+  --glass-bg: 0 0% 100% / 0.7;
+  --glass-border: 195 70% 45% / 0.25;
+  --nebula-1: 195 30% 90%;
+  --nebula-2: 210 30% 95%;
+
+  --link: 195 80% 27%;
+  --on-fill: 0 0% 100%;
+  --fill: 195 80% 30%;
+  --st-ok: 152 65% 24%;
+  --st-warn: 32 95% 27%;
+  --st-bad: 0 72% 38%;
+  --st-info: 195 80% 26%;
+  --st-demo: 285 55% 38%;
+  --st-muted: 215 15% 34%;
+  --shadow: 0 10px 30px -14px hsl(220 30% 20% / 0.25);
+}
+
+:root {
+  --radius: 1rem;
+  --radius-sm: 0.5rem;
+  --radius-pill: 999px;
+
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+
+  --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --step-0: clamp(0.94rem, 0.92rem + 0.15vw, 1.02rem);
+  --step-1: clamp(1.1rem, 1.05rem + 0.3vw, 1.25rem);
+  --step-2: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  --step-3: clamp(1.7rem, 1.4rem + 1.4vw, 2.5rem);
+  --step-4: clamp(2.1rem, 1.6rem + 2.4vw, 3.4rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  --sidebar-w: 17.5rem;
+  --topbar-h: 3.5rem;
+  --content-w: 72rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

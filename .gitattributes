@@ -1,2 +1,6 @@
 .githooks/* text eol=lf
 scripts/hooks/*.mjs text eol=lf
+
+# documentos binarios: nunca converter fim de linha
+*.pdf binary
+*.docx binary

@@ -1,0 +1,23 @@
+// GERADO por scripts/guia/extrair_dados.py. Não edite à mão: rode o script de novo.
+(function () {
+  var V = (window.VITRINEI = window.VITRINEI || {});
+V.modulos = [
+  {"id":"M01","nome":"Cadastro e acesso","dominio":"Identidade","dependencias":"Banco e autenticação","primeiraVersao":"V1","versoes":["B","E","E","E","E","C"],"entregas071":["Sim","E","E"],"rf":[1,15],"totalRf":15,"totalRn":18,"tituloDoc02":"Cadastro, autenticação e acesso"},
+  {"id":"M02","nome":"Vini IA","dominio":"Inteligência artificial","dependencias":"APIs autorizadas","primeiraVersao":"V1","versoes":["B","E","E","E","C","E"],"entregas071":["Sim","E","E"],"rf":[16,41],"totalRf":26,"totalRn":28,"tituloDoc02":"Vini Inteligência Artificial"},
+  {"id":"M03","nome":"Marketplace","dominio":"Catálogo e localização","dependencias":"M04, M05, M12","primeiraVersao":"V1","versoes":["B","E","E","E","E","C"],"entregas071":["Sim","E","E"],"rf":[42,56],"totalRf":15,"totalRn":16,"tituloDoc02":"Marketplace"},
+  {"id":"M04","nome":"Vitrine comercial","dominio":"Fornecedores","dependencias":"M01, M05, M06","primeiraVersao":"V1","versoes":["B","E","E","E","C","E"],"entregas071":["Sim","E","E"],"rf":[57,74],"totalRf":18,"totalRn":18,"tituloDoc02":"Vitrine comercial do fornecedor"},
+  {"id":"M05","nome":"Produtos e serviços","dominio":"Catálogo","dependencias":"M01, M04","primeiraVersao":"V1","versoes":["B","E","C","E","E","E"],"entregas071":["Sim","E","E"],"rf":[75,90],"totalRf":16,"totalRn":16,"tituloDoc02":"Gestão de produtos e serviços"},
+  {"id":"M06","nome":"Carrinho, pedidos e vendas","dominio":"Pedidos e pagamentos","dependencias":"M01, M05, M08, M09","primeiraVersao":"V1/V2","versoes":["B","C","E","E","E","E"],"entregas071":["B","Sim","E"],"rf":[91,106],"totalRf":16,"totalRn":20,"tituloDoc02":"Carrinho, pedidos e vendas"},
+  {"id":"M07","nome":"Gestão MEI","dominio":"Gestão","dependencias":"M06, M08, M09","primeiraVersao":"V2/V3","versoes":["-","B","C","E","E","E"],"entregas071":["—","B","B"],"rf":[107,120],"totalRf":14,"totalRn":16,"tituloDoc02":"Gestão do MEI"},
+  {"id":"M08","nome":"Estoque e kits","dominio":"Estoque e kits","dependencias":"M05, M06","primeiraVersao":"V2/V3","versoes":["-","B","C","E","E","E"],"entregas071":["—","B","B"],"rf":[121,134],"totalRf":14,"totalRn":18,"tituloDoc02":"Estoque e kits"},
+  {"id":"M09","nome":"Carteira e financeiro","dominio":"Financeiro","dependencias":"M06, M10, M11","primeiraVersao":"V1/V2/V3","versoes":["B","E","C","E","E","E"],"entregas071":["B","E","E"],"rf":[135,147],"totalRf":13,"totalRn":18,"tituloDoc02":"Carteira e financeiro"},
+  {"id":"M10","nome":"Assinaturas","dominio":"Benefícios","dependencias":"M01, M09","primeiraVersao":"V1","versoes":["B","E","C","E","E","E"],"entregas071":["Sim","E","E"],"rf":[148,160],"totalRf":13,"totalRn":14,"tituloDoc02":"Assinaturas e monetização"},
+  {"id":"M11","nome":"Indicações e representantes","dominio":"Comissões","dependencias":"M01, M06, M09","primeiraVersao":"V4","versoes":["-","-","-","C","E","E"],"entregas071":["—","—","C"],"rf":[161,175],"totalRf":15,"totalRn":18,"tituloDoc02":"Indicações e representantes comerciais"},
+  {"id":"M12","nome":"Radar e logística","dominio":"Geolocalização","dependencias":"M03, M04, M06","primeiraVersao":"V4/V6","versoes":["-","-","-","B","E","C"],"entregas071":["—","B","B"],"rf":[176,189],"totalRf":14,"totalRn":16,"tituloDoc02":"Radar de urgência, localização e logística"},
+  {"id":"M13","nome":"Administração","dominio":"Governança","dependencias":"Todos","primeiraVersao":"V1","versoes":["B","E","E","E","E","C"],"entregas071":["Sim","E","E"],"rf":[190,212],"totalRf":23,"totalRn":23,"tituloDoc02":"Administração geral"},
+  {"id":"M14","nome":"Atendimento","dominio":"Comunicação","dependencias":"M01, M06, M13","primeiraVersao":"V1","versoes":["B","E","E","E","E","C"],"entregas071":["B","E","E"],"rf":[213,224],"totalRf":12,"totalRn":14,"tituloDoc02":"Atendimento e suporte"},
+  {"id":"M15","nome":"Importação","dominio":"Importação","dependencias":"M04, M05","primeiraVersao":"V3","versoes":["-","-","B","E","E","C"],"entregas071":["—","—","—"],"rf":[225,237],"totalRf":13,"totalRn":14,"tituloDoc02":"Importação e enriquecimento de dados"},
+  {"id":"M16","nome":"Demonstrações e processos","dominio":"Cenários","dependencias":"Módulos representados","primeiraVersao":"V1 demo","versoes":["B","E","E","E","E","E"],"entregas071":["B","E","E"],"rf":[238,246],"totalRf":9,"totalRn":9,"tituloDoc02":"Demonstrações e processos"},
+  {"id":"M17","nome":"Interface e experiência","dominio":"Preferências","dependencias":"Todos","primeiraVersao":"V1","versoes":["B","E","E","E","E","C"],"entregas071":["Sim","E","E"],"rf":[247,268],"totalRf":22,"totalRn":22,"tituloDoc02":"Interface e experiência do usuário"}
+];
+})();

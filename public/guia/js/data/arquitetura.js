@@ -1,0 +1,72 @@
+// GERADO por scripts/guia/extrair_dados.py. Não edite à mão: rode o script de novo.
+(function () {
+  var V = (window.VITRINEI = window.VITRINEI || {});
+V.rnf = [
+  {"id":"RNF-001","nome":"Segurança de autenticação"},
+  {"id":"RNF-002","nome":"Controle de autorização"},
+  {"id":"RNF-003","nome":"Isolamento de dados"},
+  {"id":"RNF-004","nome":"Proteção de informações pessoais"},
+  {"id":"RNF-005","nome":"Adequação à LGPD"},
+  {"id":"RNF-006","nome":"Responsividade mobile"},
+  {"id":"RNF-007","nome":"Responsividade desktop"},
+  {"id":"RNF-008","nome":"Acessibilidade"},
+  {"id":"RNF-009","nome":"Desempenho"},
+  {"id":"RNF-010","nome":"Escalabilidade"},
+  {"id":"RNF-011","nome":"Disponibilidade"},
+  {"id":"RNF-012","nome":"Recuperação de falhas"},
+  {"id":"RNF-013","nome":"Backup de dados"},
+  {"id":"RNF-014","nome":"Integridade transacional"},
+  {"id":"RNF-015","nome":"Rastreabilidade"},
+  {"id":"RNF-016","nome":"Auditoria"},
+  {"id":"RNF-017","nome":"Monitoramento"},
+  {"id":"RNF-018","nome":"Padronização de código"},
+  {"id":"RNF-019","nome":"Documentação técnica"},
+  {"id":"RNF-020","nome":"Testabilidade"},
+  {"id":"RNF-021","nome":"Manutenibilidade"},
+  {"id":"RNF-022","nome":"Modularidade"},
+  {"id":"RNF-023","nome":"Controle de custos"},
+  {"id":"RNF-024","nome":"Portabilidade de dados"},
+  {"id":"RNF-025","nome":"Versionamento"},
+  {"id":"RNF-026","nome":"Idempotência de operações"},
+  {"id":"RNF-027","nome":"Controle de consumo de IA"},
+  {"id":"RNF-028","nome":"Governança de integrações"},
+  {"id":"RNF-029","nome":"Separação de ambientes"},
+  {"id":"RNF-030","nome":"Compatibilidade entre dispositivos"}
+];
+V.adr = [
+  {"id":"ADR-001","decisao":"Arquitetura modular","situacao":"A aprovar"},
+  {"id":"ADR-002","decisao":"Monólito modular inicialmente","situacao":"A aprovar"},
+  {"id":"ADR-003","decisao":"Mobile First comercial","situacao":"A aprovar"},
+  {"id":"ADR-004","decisao":"Desktop First administração","situacao":"A aprovar"},
+  {"id":"ADR-005","decisao":"React e TypeScript","situacao":"A aprovar"},
+  {"id":"ADR-006","decisao":"PostgreSQL","situacao":"A aprovar"},
+  {"id":"ADR-007","decisao":"Supabase candidato","situacao":"A aprovar"},
+  {"id":"ADR-008","decisao":"Vini com ferramentas autorizadas","situacao":"A aprovar"},
+  {"id":"ADR-009","decisao":"Separação financeira","situacao":"A aprovar"},
+  {"id":"ADR-010","decisao":"Provedor especializado de pagamentos","situacao":"A aprovar"},
+  {"id":"ADR-011","decisao":"DEV, HML e PRD","situacao":"A aprovar"},
+  {"id":"ADR-012","decisao":"Autorização no backend","situacao":"A aprovar"},
+  {"id":"ADR-013","decisao":"APIs e eventos","situacao":"A aprovar"},
+  {"id":"ADR-014","decisao":"Design System centralizado","situacao":"A aprovar"},
+  {"id":"ADR-015","decisao":"Expansão geográfica progressiva","situacao":"A aprovar"},
+  {"id":"ADR-016","decisao":"Controle de custos de IA","situacao":"A aprovar"},
+  {"id":"ADR-017","decisao":"Versionamento e propriedade do código","situacao":"A aprovar"}
+];
+V.ea = [
+  {"id":"EA-001","entregavel":"Diagrama oficial da arquitetura"},
+  {"id":"EA-002","entregavel":"Diagrama de componentes"},
+  {"id":"EA-003","entregavel":"Diagrama de infraestrutura"},
+  {"id":"EA-004","entregavel":"Comunicação entre módulos"},
+  {"id":"EA-005","entregavel":"Stack tecnológica"},
+  {"id":"EA-006","entregavel":"Organização do repositório"},
+  {"id":"EA-007","entregavel":"Especificação de APIs"},
+  {"id":"EA-008","entregavel":"Arquitetura de segurança"},
+  {"id":"EA-009","entregavel":"Arquitetura de IA"},
+  {"id":"EA-010","entregavel":"Arquitetura financeira"},
+  {"id":"EA-011","entregavel":"Escalabilidade"},
+  {"id":"EA-012","entregavel":"Implantação"},
+  {"id":"EA-013","entregavel":"Estimativa de custos"},
+  {"id":"EA-014","entregavel":"Registro de decisões"},
+  {"id":"EA-015","entregavel":"Plano de reaproveitamento"}
+];
+})();

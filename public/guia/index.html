@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="espacial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0B0E14">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Guia navegável dos documentos de gestão do Vitrinei: piloto, módulos, arquitetura, dados, regras, Vini IA, MVP e pendências.">
+  <title>Vitrinei — Guia do projeto</title>
+  <!-- aplica o tema salvo antes da pintura, para não piscar -->
+  <script>try{var t=localStorage.getItem('vitrinei-guia-tema');if(t==='comercial'||t==='espacial')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+  <header class="topbar">
+    <button type="button" class="btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu de seções">☰</button>
+    <a class="brand" href="#visao"><span class="brand-mark" aria-hidden="true">V</span>Vitrinei <small>guia do projeto</small></a>
+    <span class="topbar-spacer"></span>
+    <button type="button" class="btn" id="abrir-busca" aria-label="Buscar no guia">Buscar <kbd>Ctrl K</kbd></button>
+    <button type="button" class="btn" id="alternar-tema">☾ Espacial</button>
+  </header>
+
+  <div class="shell">
+    <nav class="sidebar" id="nav" aria-label="Seções do guia">
+      <h2>Seções</h2>
+      <ol class="nav-list">
+        <li><a href="#visao"><span class="nav-num">01</span>Visão geral</a></li>
+        <li><a href="#documentos"><span class="nav-num">02</span>Documentos</a></li>
+        <li><a href="#piloto"><span class="nav-num">03</span>O piloto</a></li>
+        <li><a href="#modulos"><span class="nav-num">04</span>Módulos M01–M17</a></li>
+        <li><a href="#arquitetura"><span class="nav-num">05</span>Arquitetura</a></li>
+        <li><a href="#dados"><span class="nav-num">06</span>Dados</a></li>
+        <li><a href="#regras"><span class="nav-num">07</span>Regras de negócio</a></li>
+        <li><a href="#vini"><span class="nav-num">08</span>Vini IA</a></li>
+        <li><a href="#financeiro"><span class="nav-num">09</span>Financeiro</a></li>
+        <li><a href="#mvp"><span class="nav-num">10</span>MVP e roadmap</a></li>
+        <li><a href="#contratacao"><span class="nav-num">11</span>Contratação</a></li>
+        <li><a href="#pendencias"><span class="nav-num">12</span>Pendências</a></li>
+        <li><a href="#glossario"><span class="nav-num">13</span>Glossário e IDs</a></li>
+      </ol>
+    </nav>
+
+    <main id="conteudo" tabindex="-1">
+      <noscript><div class="callout" data-tone="bad"><span class="callout-icon">⛔</span><div><strong>JavaScript desligado.</strong><p>Este guia monta as tabelas e a busca com JavaScript. Ative-o para ver o conteúdo completo.</p></div></div></noscript>
+
+      <!-- ═══════════ 01 VISÃO GERAL ═══════════ -->
+      <section class="secao" id="visao" aria-labelledby="t-visao">
+        <div class="hero">
+          <span class="eyebrow">Compilação dos documentos de gestão · 25 a 28/11/2026</span>
+          <h1 id="t-visao">Vitrinei: o projeto <em>em um só lugar</em></h1>
+          <p class="secao-lead">Oito documentos (2 DOCX e 6 PDF) enviados pelo Daniel, reorganizados para consulta: módulos, regras, dados, Vini, MVP e o que ainda falta decidir. Use <kbd>Ctrl</kbd> <kbd>K</kbd> para achar qualquer ID (RN-115, TD-049, MVP-046) ou termo.</p>
+        </div>
+
+        <div class="callout" data-tone="demo" style="margin-bottom:var(--space-5)">
+          <span class="callout-icon" aria-hidden="true">✎</span>
+          <div><strong>Como ler este guia.</strong>
+            <p>Os documentos 03 a 07.1 são <b>propostas v1.0 “a aprovar”</b>: números, prazos, preços e decisões podem mudar. Os documentos 01 e 02 são um levantamento <b>estático</b> do piloto: “existe no código” não significa “funciona”. Onde este guia aponta divergência entre documentos, a decisão é do Daniel (seção 12).</p></div>
+        </div>
+
+        <h3 style="margin-top:0">O que é o Vitrinei</h3>
+        <p>Ecossistema integrado de comércio, gestão empresarial, inteligência artificial e desenvolvimento econômico local. Conecta consumidores a produtores, MEIs, prestadores e comerciantes, com vitrine própria para cada fornecedor, painel de gestão e o assistente <strong>Vini</strong>. O lançamento planejado é em <strong>Franca-SP</strong>, concentrando a oferta antes de expandir.</p>
+        <div class="grid grid-3" style="margin-bottom:var(--space-5)">
+          <div class="card"><h4>Cinco pilares</h4><ol><li>Marketplace</li><li>Gestão empresarial</li><li>Vini IA</li><li>Rede de desenvolvimento comercial</li><li>Administração e governança</li></ol></div>
+          <div class="card"><h4>Perfis</h4><div class="chips"><span class="chip">Visitante</span><span class="chip">Consumidor</span><span class="chip">Produtor / MEI</span><span class="chip">Prestador</span><span class="chip">Comerciante</span><span class="chip">Representante (V4)</span><span class="chip">Gestor</span><span class="chip">Administrador / Master</span><span class="chip">Entregador (V6)</span></div><p class="cite" style="margin-top:.75rem">Um usuário pode ter vários perfis. Comercial: mobile first. Administração: desktop first.</p></div>
+          <div class="card"><h4>Em uma frase por versão</h4><p style="margin:0">V1 ser encontrado · V2 vender · V3 administrar · V4 crescer · V5 automatizar · V6 conectar o ecossistema.</p><p class="cite" style="margin-top:.75rem">Doc 07 §28.</p></div>
+        </div>
+
+        <h3>Números dos documentos</h3>
+        <div data-render="stats"></div>
+
+        <h3>As 11 etapas do planejamento</h3>
+        <div data-render="etapas"></div>
+      </section>
+
+      <!-- ═══════════ 02 DOCUMENTOS ═══════════ -->
+      <section class="secao" id="documentos" aria-labelledby="t-documentos">
+        <header class="secao-cab"><span class="secao-num">02 · Documentos</span><h2 id="t-documentos">Os 8 documentos, e o que cada um responde</h2>
+          <p class="secao-lead">Cada etapa parte da anterior: 01 (o que existe) → 02 (o que deve funcionar) → 03 (como estruturar) → 04 (como guardar) → 05 (quais regras) → 06 (como o Vini age) → 07 e 07.1 (o que entra e como contratar).</p></header>
+        <div data-render="documentos"></div>
+        <p class="cite" style="margin-top:var(--space-4)">As fontes ficam em <code>docs/planos/gestao-29-11/</code>. Este guia é uma compilação: em dúvida sobre um número, confira no documento original.</p>
+      </section>
+
+      <!-- ═══════════ 03 PILOTO ═══════════ -->
+      <section class="secao" id="piloto" aria-labelledby="t-piloto">
+        <header class="secao-cab"><span class="secao-num">03 · Docs 01 e 02</span><h2 id="t-piloto">O piloto: o que existe hoje</h2>
+          <p class="secao-lead">Um protótipo web (React + TypeScript + Vite, Tailwind/Shadcn, Supabase) que o README chama de “Protótipo Vitrinei”, feito como app de demonstração para investidores.</p></header>
+        <div class="callout" data-tone="warn">
+          <span class="callout-icon" aria-hidden="true">⚠</span>
+          <div><strong>Presença não é prova.</strong>
+            <p>A análise foi <b>estática</b> (leitura do código). Uma tela, tabela ou função no pacote não comprova que esteja completa, integrada, testada ou implantada. Também não se sabe se as migrations foram aplicadas no banco remoto ou se as Edge Functions estão publicadas.</p></div>
+        </div>
+        <h3>Inventário do pacote analisado</h3>
+        <div class="grid grid-4">
+          <div class="card stat"><span class="stat-n">346</span><span class="stat-l">entradas no ZIP (293 arquivos)</span></div>
+          <div class="card stat"><span class="stat-n">134</span><span class="stat-l">arquivos TSX · 57 TS</span></div>
+          <div class="card stat"><span class="stat-n">72</span><span class="stat-l">migrations SQL</span></div>
+          <div class="card stat"><span class="stat-n">20</span><span class="stat-l">rotas · 30 tabelas · 25 funções</span></div>
+        </div>
+        <h3>Requisitos por situação (doc 02)</h3>
+        <div data-render="piloto-status"></div>
+        <h3>Funcionalidades por domínio (doc 01 §5)</h3>
+        <div data-render="piloto-dominios"></div>
+        <h3>Stack e estrutura técnica</h3>
+        <div data-render="piloto-stack"></div>
+        <h3>Rotas</h3>
+        <div data-render="piloto-rotas"></div>
+        <h3>Banco e backend</h3>
+        <div data-render="piloto-backend"></div>
+        <h3>Riscos e pontos de atenção</h3>
+        <div data-render="piloto-riscos"></div>
+        <h3>O que reaproveitar</h3>
+        <div data-render="piloto-reuso"></div>
+      </section>
+
+      <!-- ═══════════ 04 MÓDULOS ═══════════ -->
+      <section class="secao" id="modulos" aria-labelledby="t-modulos">
+        <header class="secao-cab"><span class="secao-num">04 · Docs 02, 03, 05 e 07</span><h2 id="t-modulos">Módulos M01 a M17</h2>
+          <p class="secao-lead">O eixo de todos os documentos: 17 módulos que agrupam os 268 requisitos funcionais. Clique num módulo para ver requisitos, regras, entidades, evidências no piloto e em que versão ele nasce.</p></header>
+        <div data-render="modulos-legenda"></div>
+        <div data-render="modulos-grade"></div>
+        <h3>Em que versão cada módulo aparece</h3>
+        <div data-render="modulos-heat"></div>
+      </section>
+
+      <!-- ═══════════ 05 ARQUITETURA ═══════════ -->
+      <section class="secao" id="arquitetura" aria-labelledby="t-arquitetura">
+        <header class="secao-cab"><span class="secao-num">05 · Doc 03</span><h2 id="t-arquitetura">Arquitetura proposta</h2>
+          <p class="secao-lead">Monólito modular que separa interface, regras de negócio, armazenamento e integrações; serviços só são extraídos quando a necessidade for comprovada. Nada aqui está implantado: são 17 decisões (ADR) “a aprovar”.</p></header>
+        <div data-render="arq-camadas"></div>
+        <h3>Perfis e dispositivos</h3>
+        <div data-render="arq-perfis"></div>
+        <h3>Tecnologias e integrações</h3>
+        <div data-render="arq-stack"></div>
+        <h3>Estrutura de código proposta</h3>
+        <div data-render="arq-codigo"></div>
+        <h3>Estados independentes: pedido, pagamento e entrega</h3>
+        <div data-render="arq-estados"></div>
+        <h3>APIs e eventos (conceituais)</h3>
+        <div data-render="arq-eventos"></div>
+        <h3>Ambientes</h3>
+        <div data-render="arq-ambientes"></div>
+        <h3>Requisitos não funcionais e metas</h3>
+        <div data-render="arq-rnf"></div>
+        <h3>Decisões arquiteturais (ADR)</h3>
+        <div data-render="arq-adr"></div>
+        <h3>Escalabilidade, custos e entregáveis</h3>
+        <div data-render="arq-extras"></div>
+      </section>
+
+      <!-- ═══════════ 06 DADOS ═══════════ -->
+      <section class="secao" id="dados" aria-labelledby="t-dados">
+        <header class="secao-cab"><span class="secao-num">06 · Doc 04</span><h2 id="t-dados">Modelagem e dicionário de dados</h2>
+          <p class="secao-lead">126 entidades candidatas em 15 domínios: 30 herdadas do piloto (23,8%) e 96 novas (76,2%). É um modelo lógico preliminar, não o schema físico homologado. Quantidade não é meta: consolidar ou adiar conforme a necessidade.</p></header>
+        <div class="callout" data-tone="warn">
+          <span class="callout-icon" aria-hidden="true">⚠</span>
+          <div><strong>Lacunas do piloto.</strong>
+            <p>O inventário original não tem pedidos nem itens de pedido, pagamentos, razão financeiro, recebíveis, comissões, estornos, mensagens ou notificações. O banco também usa <code>SERIAL</code> em fornecedores/produtos/serviços e guarda o fornecedor como texto. O schema efetivo exige consolidar as 72 migrations.</p></div>
+        </div>
+        <h3>Diagnóstico e convenções</h3>
+        <div data-render="dados-diagnostico"></div>
+        <h3>Entidades</h3>
+        <div data-render="dados-entidades"></div>
+        <h3>Relacionamentos e cardinalidades</h3>
+        <div data-render="dados-relacoes"></div>
+        <h3>Situações operacionais</h3>
+        <div data-render="dados-estados"></div>
+        <h3>Integridade, views, funções, storage e LGPD</h3>
+        <div data-render="dados-integridade"></div>
+        <h3>Migração do piloto</h3>
+        <div data-render="dados-migracao"></div>
+      </section>
+
+      <!-- ═══════════ 07 REGRAS ═══════════ -->
+      <section class="secao" id="regras" aria-labelledby="t-regras">
+        <header class="secao-cab"><span class="secao-num">07 · Doc 05</span><h2 id="t-regras">Regras de negócio</h2>
+          <p class="secao-lead">308 regras (RN-001 a RN-308) para os 17 módulos. Servem para que decisões comerciais não sejam tomadas só na hora de programar. Percentuais, prazos e políticas sem aprovação são <b>parâmetros pendentes</b> (seção 12), não regras em vigor.</p></header>
+        <h3 style="margin-top:0">Princípios gerais (RN-001 a RN-010)</h3>
+        <div data-render="regras-principios"></div>
+        <h3>As 308 regras</h3>
+        <div data-render="regras-explorador"></div>
+        <h3>Exemplos de cálculo do documento</h3>
+        <div data-render="regras-exemplos"></div>
+        <h3>Transições do pedido</h3>
+        <div data-render="regras-transicoes"></div>
+        <h3>Permissões</h3>
+        <div data-render="regras-permissoes"></div>
+        <h3>Exceções operacionais (20)</h3>
+        <div data-render="regras-excecoes"></div>
+        <h3>Como os módulos se falam (eventos)</h3>
+        <div data-render="regras-integracao"></div>
+        <h3>Cenários de teste (35)</h3>
+        <div data-render="regras-testes"></div>
+        <h3>Prioridades, governança de mudanças e entregáveis</h3>
+        <div data-render="regras-governanca"></div>
+      </section>
+
+      <!-- ═══════════ 08 VINI ═══════════ -->
+      <section class="secao" id="vini" aria-labelledby="t-vini">
+        <header class="secao-cab"><span class="secao-num">08 · Doc 06</span><h2 id="t-vini">Vini IA</h2>
+          <p class="secao-lead">A inteligência central do ecossistema. A regra de ouro: <b>a IA interpreta, recomenda e propõe; o backend autentica, autoriza, valida e executa</b>. O Vini nunca inventa produtos, preços, saldos ou pedidos, e operações críticas exigem confirmação.</p></header>
+        <div data-render="vini-pilares"></div>
+        <h3>Arquitetura híbrida, autonomia e modos</h3>
+        <div data-render="vini-arquitetura"></div>
+        <h3>Cérebro e integração com os módulos</h3>
+        <div data-render="vini-cerebro"></div>
+        <h3>Intenções e entidades</h3>
+        <div data-render="vini-intencoes"></div>
+        <h3>Ferramentas</h3>
+        <div data-render="vini-ferramentas"></div>
+        <h3>Segurança na execução</h3>
+        <div data-render="vini-seguranca"></div>
+        <h3>Memória, aprendizado e conhecimento</h3>
+        <div data-render="vini-memoria"></div>
+        <h3>Custos</h3>
+        <div data-render="vini-custos"></div>
+        <h3>Governança, qualidade e testes</h3>
+        <div data-render="vini-governanca"></div>
+        <div data-render="vini-prompt"></div>
+      </section>
+
+      <!-- ═══════════ 09 FINANCEIRO ═══════════ -->
+      <section class="secao" id="financeiro" aria-labelledby="t-financeiro">
+        <header class="secao-cab"><span class="secao-num">09 · Docs 03, 05, 07 e 07.1</span><h2 id="t-financeiro">Financeiro: valores, taxas e calculadoras</h2>
+          <p class="secao-lead">O ponto mais sensível e menos definido. As regras são firmes (dinheiro separado de crédito, lançamentos que não se apagam, eventos sem duplicidade); os números (taxas, comissões, preços) variam de um documento para outro.</p></header>
+        <div data-render="fin-naturezas"></div>
+        <h3>Cada documento propõe um modelo diferente</h3>
+        <div data-render="fin-comparativo"></div>
+        <h3>Calculadora do checkout (doc 07.1)</h3>
+        <div data-render="fin-calc-checkout"></div>
+        <h3>Catálogo de homologação recalculado</h3>
+        <div data-render="fin-homologacao"></div>
+        <h3>Caso de uso: venda complementar</h3>
+        <div data-render="fin-caso"></div>
+        <h3>Clube do consumidor, razão financeiro e painel</h3>
+        <div data-render="fin-assinatura"></div>
+        <h3>Simulador de assinaturas (V1A)</h3>
+        <div data-render="fin-mrr"></div>
+      </section>
+
+      <!-- ═══════════ 10 MVP ═══════════ -->
+      <section class="secao" id="mvp" aria-labelledby="t-mvp">
+        <header class="secao-cab"><span class="secao-num">10 · Docs 07 e 07.1</span><h2 id="t-mvp">MVP e roadmap de versões</h2>
+          <p class="secao-lead">Seis versões, cada uma construída sobre a anterior. O MVP “Vitrinei Essencial” é marketplace local de descoberta, vitrines individuais e busca assistida pelo Vini, monetizado por assinaturas. Mais que uma loja virtual: “presença digital e geração de oportunidades”.</p></header>
+        <div data-render="mvp-versoes"></div>
+        <h3>V1 dividida em V1A, V1B e V1C</h3>
+        <div data-render="mvp-v1abc"></div>
+        <h3>Backlog</h3>
+        <div data-render="mvp-backlog"></div>
+        <h3>Perfis e permissões da V1</h3>
+        <div data-render="mvp-perfis"></div>
+        <h3>Planos, receitas e o Vini por versão</h3>
+        <div data-render="mvp-planos"></div>
+        <h3>O que fica fora da V1 e o que precisa nascer nela</h3>
+        <div data-render="mvp-fora"></div>
+        <h3>Lançamento em Franca-SP e critérios de evolução</h3>
+        <div data-render="mvp-franca"></div>
+        <h3>Cronograma</h3>
+        <div data-render="mvp-cronograma"></div>
+        <h3>Telas, APIs e histórias de usuário</h3>
+        <div data-render="mvp-telas"></div>
+      </section>
+
+      <!-- ═══════════ 11 CONTRATAÇÃO ═══════════ -->
+      <section class="secao" id="contratacao" aria-labelledby="t-contratacao">
+        <header class="secao-cab"><span class="secao-num">11 · Doc 07.1</span><h2 id="t-contratacao">Especificação para contratação do MVP V1</h2>
+          <p class="secao-lead">Pensada para contratar, desenvolver e homologar: cada entrega (V1A, V1B, V1C) é homologável independentemente. “A interface isolada não conclui funcionalidade” (RNC-001): todo item precisa de backend funcional.</p></header>
+        <div data-render="ctr-marcos"></div>
+        <h3>Gates de lançamento, garantia e propriedade</h3>
+        <div data-render="ctr-gates"></div>
+        <h3>Tabelas por entrega</h3>
+        <div data-render="ctr-dados"></div>
+        <h3>Catálogos do contrato</h3>
+        <div data-render="ctr-catalogos"></div>
+      </section>
+
+      <!-- ═══════════ 12 PENDÊNCIAS ═══════════ -->
+      <section class="secao" id="pendencias" aria-labelledby="t-pendencias">
+        <header class="secao-cab"><span class="secao-num">12 · Todos os documentos</span><h2 id="t-pendencias">Pendências e decisões em aberto</h2>
+          <p class="secao-lead">Comece por aqui para saber o que não dá para implementar ainda. Todos os itens de aprovação dos documentos estão em 0%.</p></header>
+        <h3 style="margin-top:0">Divergências entre os documentos</h3>
+        <div data-render="pend-divergencias"></div>
+        <h3>Perguntas para levar ao Daniel</h3>
+        <div data-render="pend-perguntas"></div>
+        <h3>Decisões pendentes (doc 07.1 §41)</h3>
+        <div data-render="pend-decisoes"></div>
+        <h3>Parâmetros de negócio “a definir”</h3>
+        <div data-render="pend-pn"></div>
+        <h3>Checklists de aprovação</h3>
+        <div data-render="pend-checklists"></div>
+        <div style="margin-top:var(--space-5)" data-render="pend-repo"></div>
+      </section>
+
+      <!-- ═══════════ 13 GLOSSÁRIO ═══════════ -->
+      <section class="secao" id="glossario" aria-labelledby="t-glossario">
+        <header class="secao-cab"><span class="secao-num">13 · Referência</span><h2 id="t-glossario">Glossário e convenções de ID</h2>
+          <p class="secao-lead">Os documentos usam dezenas de prefixos (RF, RN, TD, MVP…). Digite qualquer um na busca para abrir o item.</p></header>
+        <h3 style="margin-top:0">Prefixos de ID</h3>
+        <div data-render="glos-ids"></div>
+        <h3>Termos</h3>
+        <div data-render="glos-termos"></div>
+      </section>
+
+      <footer style="padding-top:var(--space-6);border-top:1px solid hsl(var(--border))">
+        <p class="cite">Guia gerado a partir dos documentos em <code>docs/planos/gestao-29-11/</code> por <code>scripts/guia/extrair_dados.py</code> (cada catálogo é validado contra a contagem declarada no próprio documento). Para atualizar após uma nova versão do Daniel: <code>python scripts/guia/extrair_dados.py</code>. Design system: tokens do Vitrinei (temas Espacial e Comercial).</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- dados gerados (window.VITRINEI.*) -->
+  <script src="js/data/piloto.js"></script>
+  <script src="js/data/modulos.js"></script>
+  <script src="js/data/arquitetura.js"></script>
+  <script src="js/data/dados.js"></script>
+  <script src="js/data/regras.js"></script>
+  <script src="js/data/vini.js"></script>
+  <script src="js/data/mvp.js"></script>
+  <!-- núcleo -->
+  <script src="js/core/dom.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/core/catalogo.js"></script>
+  <!-- componentes -->
+  <script src="js/ui/detalhe.js"></script>
+  <script src="js/ui/busca.js"></script>
+  <script src="js/ui/tabela.js"></script>
+  <script src="js/ui/tabs.js"></script>
+  <!-- seções -->
+  <script src="js/sections/geral.js"></script>
+  <script src="js/sections/piloto.js"></script>
+  <script src="js/sections/modulos.js"></script>
+  <script src="js/sections/arquitetura.js"></script>
+  <script src="js/sections/dados.js"></script>
+  <script src="js/sections/regras.js"></script>
+  <script src="js/sections/vini.js"></script>
+  <script src="js/sections/financeiro.js"></script>
+  <script src="js/sections/mvp.js"></script>
+  <script src="js/sections/contratacao.js"></script>
+  <script src="js/sections/pendencias.js"></script>
+  <script src="js/sections/glossario.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

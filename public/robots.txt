@@ -1,14 +1,19 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /guia/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /guia/
 
 User-agent: Twitterbot
 Allow: /
+Disallow: /guia/
 
 User-agent: facebookexternalhit
 Allow: /
+Disallow: /guia/
 
 User-agent: *
 Allow: /
+Disallow: /guia/
