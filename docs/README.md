@@ -9,7 +9,7 @@ Estes documentos mapeiam a ideia, registram o que foi decidido e organizam os pl
 1. `mapa-da-ideia.md`: produto, perfis, módulos, jornadas, escopo v1 e depois.
 2. `decisoes.md`: o que foi definido na conversa e o que está em aberto.
 3. `roadmap.md`: as frentes de trabalho, a ordem e as dependências.
-4. `planos/`: um plano por frente (segurança, comercial, IA, afiliados).
+4. `planos/`: um plano por frente (segurança, comercial, IA, afiliados) e o `planos/fluxo-de-branches.md` (todo código passa pela `hml` antes da `main`).
 5. `diagnostico-v1.md` e `comparativo-gateways.md`: base de apoio.
 6. `resumo-para-daniel.md`: texto pensado para o Daniel (dono do projeto).
 7. `plano-organizacao-codigo.md`: organização do código e design system (a parte do Impeccable está adiada).

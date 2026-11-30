@@ -1,8 +1,9 @@
-# @resumo: CI do GitHub Actions: índice em dia, typecheck, lint (não bloqueante até zerar o baseline), testes e build a cada PR.
+# @resumo: CI do GitHub Actions: índice em dia, typecheck, lint (não bloqueante até zerar o baseline), testes e build a cada PR para a main (a hml não tem CI por enquanto).
 name: CI
 
 on:
   pull_request:
+    branches: [main]
   push:
     branches: [main]
 

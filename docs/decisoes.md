@@ -32,6 +32,8 @@ Dizem respeito a como o dev conduz o trabalho, não ao produto.
 | D15 | Ambiente local em containers com dois perfis: `local` (padrão, Supabase completo em Docker pelas migrations, com seed fictício) e `nuvem` (opcional, só com `--sim-nuvem`, escreve em dados reais) | conversa de 27/11/2026 |
 | D16 | O app vira aplicativo nativo com Capacitor (não PWA), Android primeiro; iOS depois, num Mac | conversa de 27/11/2026 |
 | D17 | `project_id` do `supabase/config.toml` é `vitrinei-local` (não o do projeto real) e a CLI do Supabase fica fixada na série 2.x como devDependency | implementação de 27/11/2026 |
+| D18 | Nenhum código chega na `main` sem passar antes pela `hml` (homologação). Fluxo: branch de trabalho → PR para `hml` → validação → PR de `hml` para `main`. A `hml` não tem CI por enquanto; a CI na `hml` fica para decisão futura. Detalhes em `planos/fluxo-de-branches.md` | conversa de 29/11/2026 |
+| D19 | A `hml` nasce do commit mais recente (eed17df, `feat/docker-local`) e o `ci.yml` roda só em PR para `main`. `main` e `hml` ficam sem proteção de branch por ora; isso vira especificação do primeiro protótipo, a confirmar depois de finalizados todos os planejamentos | conversa de 29/11/2026 |
 
 ## Abertas
 

@@ -4,7 +4,7 @@ total: 144
 modulos[144]{caminho,tipo,resumo,depende,tabelas}:
   .githooks/commit-msg,infra,"Hook commit-msg do git (ativo por core.hooksPath): acrescenta o trailer Co-Authored-By de MarcalSPedro via scripts/hooks/commit-msg.mjs.",,
   .githooks/pre-commit,infra,"Hook pre-commit do git (ativo por core.hooksPath): regenera o INDICE.toon e bloqueia arquivo novo sem @resumo, via scripts/hooks/pre-commit.mjs.",,
-  .github/workflows/ci.yml,infra,"CI do GitHub Actions: índice em dia, typecheck, lint (não bloqueante até zerar o baseline), testes e build a cada PR.",,
+  .github/workflows/ci.yml,infra,"CI do GitHub Actions: índice em dia, typecheck, lint (não bloqueante até zerar o baseline), testes e build a cada PR para a main (a hml não tem CI por enquanto).",,
   Dockerfile,infra,"Imagem Docker do frontend em 4 estágios: deps, dev (Vite com hot reload na 8080), build (VITE_* por ARG) e prod (nginx servindo dist com fallback SPA).",,
   docker-compose.yml,infra,"Compose do frontend: serviço web (Vite com hot reload, porta 8080) e web-prod (nginx, profile preview, porta 8081). O Supabase local sobe pela CLI (npm run local:up).",,
   docs/INDICE.toon,docs,"Índice dos documentos de produto, decisões e planos (mantido à mão, com sinônimos). Consulte depois deste índice quando a pergunta for de produto ou de plano.",,

@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 2. **Toda alteração atualiza o índice.** Arquivo novo, movido, renomeado ou removido: rode `node scripts/gerar-indice.mjs` (`npm run indice`) e inclua `INDICE.toon` no commit. Nunca edite o índice à mão. Arquivo novo leva `// @resumo: <o que faz, com os termos que alguém usaria para achá-lo>` na primeira linha (em `src/features/*` isso é obrigatório e o CI confere com `npm run indice:check`). O hook `pre-commit` regenera o índice e bloqueia arquivo novo sem `@resumo`; um hook do Claude também o regenera após cada Edit/Write.
 3. **Todo commit termina com** `Co-Authored-By: MarcalSPedro <185533268+MarcalSPedro@users.noreply.github.com>`. O hook `commit-msg` acrescenta se faltar. Os hooks ficam em `.githooks/` e são ativados por `npm install` (`prepare` define `core.hooksPath`); se clonou e não rodou, `git config core.hooksPath .githooks`.
 4. **Código novo vai em `src/features/<feature>/`** (estrutura abaixo). Não coloque lógica nova em `src/pages/`.
+5. **Nada vai direto para a `main`: passa antes pela `hml`.** PRs de trabalho têm a `hml` como base, e só a `hml` vai para a `main`. A `hml` não tem CI por enquanto. Detalhes e pendências em `docs/planos/fluxo-de-branches.md` (D18).
 
 ### Estrutura por feature
 
