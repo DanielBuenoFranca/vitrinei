@@ -16,6 +16,8 @@ Estes documentos mapeiam a ideia, registram o que foi decidido e organizam os pl
 
 8. `planos/gestao-29-11/README.md`: os 8 documentos do Daniel (25 a 28/11/2026) e o guia que os compila, aberto no app em `/guia` (pública).
 
+Ambiente publicado: `https://vitrinei.lovable.app/` (guia em `https://vitrinei.lovable.app/guia`). O deploy de produção é feito pelo botão Publish do Lovable.
+
 ## Fontes brutas
 
 `conversas-e-ideias` (requisito e recorte da v1) e `contexto.md` (tabela-resumo da avaliação do código) vieram do dev responsável e **não devem ser editados**. O `contexto.md` cita "ver abaixo" para a segurança, mas termina sem essa seção; o conteúdo está em `planos/seguranca.md` e em `resumo-para-daniel.md`.

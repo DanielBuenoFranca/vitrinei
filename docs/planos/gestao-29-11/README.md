@@ -29,4 +29,4 @@ O script confere cada catálogo contra a contagem que o próprio documento decla
 
 ## Acesso
 
-A rota é pública (sem login), por decisão do Pedro. O guia traz preços, modelos de receita e valores de contratação propostos; `noindex` e `Disallow: /guia/` no `robots.txt` só evitam buscadores. Os arquivos docx/pdf (~75 MB) não estão versionados.
+Ambiente publicado: `https://vitrinei.lovable.app/` (o guia fica em `https://vitrinei.lovable.app/guia`). O push na `hml`/`main` só sincroniza o Lovable; o `/guia` só aparece no domínio depois de **publicar** no Lovable (Publish/Update). A rota é pública (sem login), por decisão do Pedro. O guia traz preços, modelos de receita e valores de contratação propostos; `noindex` e `Disallow: /guia/` no `robots.txt` só evitam buscadores. Os arquivos docx/pdf (~75 MB) não estão versionados.
