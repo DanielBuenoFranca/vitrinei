@@ -30,10 +30,12 @@ Dizem respeito a como o dev conduz o trabalho, não ao produto.
 | D13 | O Lovable ainda edita o repositório: `src/pages/*` e `App.tsx` ficam como shims que reexportam a feature, e `src/integrations/supabase/*` não é tocado | conversa de 27/11/2026 |
 | D14 | Todo commit leva `Co-Authored-By: MarcalSPedro`; toda alteração atualiza o `INDICE.toon` do projeto (gerado por `scripts/gerar-indice.mjs`); o Claude lê o índice antes de procurar. Impostos por hooks de git, hooks do Claude e CI | conversa de 27/11/2026 |
 | D15 | Ambiente local em containers com dois perfis: `local` (padrão, Supabase completo em Docker pelas migrations, com seed fictício) e `nuvem` (opcional, só com `--sim-nuvem`, escreve em dados reais) | conversa de 27/11/2026 |
-| D16 | O app vira aplicativo nativo com Capacitor (não PWA), Android primeiro; iOS depois, num Mac | conversa de 27/11/2026 |
+| D16 | ~~O app vira aplicativo nativo com Capacitor (não PWA), Android primeiro; iOS depois, num Mac~~ Superada pela D20 quanto à tecnologia; segue valendo Android primeiro, iOS depois | conversa de 27/11/2026 |
 | D17 | `project_id` do `supabase/config.toml` é `vitrinei-local` (não o do projeto real) e a CLI do Supabase fica fixada na série 2.x como devDependency | implementação de 27/11/2026 |
 | D18 | Nenhum código chega na `main` sem passar antes pela `hml` (homologação). Fluxo: branch de trabalho → PR para `hml` → validação → PR de `hml` para `main`. A `hml` não tem CI por enquanto; a CI na `hml` fica para decisão futura. Detalhes em `planos/fluxo-de-branches.md` | conversa de 29/11/2026 |
 | D19 | A `hml` nasce do commit mais recente (eed17df, `feat/docker-local`) e o `ci.yml` roda só em PR para `main`. `main` e `hml` ficam sem proteção de branch por ora; isso vira especificação do primeiro protótipo, a confirmar depois de finalizados todos os planejamentos | conversa de 29/11/2026 |
+| D20 | O app mobile é React Native puro (CLI, sem Expo, Hermes), numa pasta `mobile/` independente da web, com o mínimo de dependências. Primeira rodada: visão do consumidor, escopo V1A do doc 07.1, sem pagamento. O desenho (design system e telas navegáveis em `docs/design-app/`) é aprovado antes de qualquer código nativo. O APK sai de container (`Dockerfile.android`), porque a máquina não tem Android SDK. Supera a D16 quanto à tecnologia | conversa de 30/11/2026 |
+| D21 | Este projeto não usa ticket do Jira: tudo é gerenciado localmente. Branches são `<tipo>/<descricao-curta>`, sem chave de card | conversa de 30/11/2026 |
 
 ## Abertas
 

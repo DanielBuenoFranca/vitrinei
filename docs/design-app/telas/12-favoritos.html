@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- @resumo: Tela TL-012 do desenho do app: favoritos de produtos, servicos e lojas, guardados no aparelho, com estado vazio e aviso de que sem conta nao sincronizam. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Favoritos</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../app.css"><script src="../app.js"></script></head>
+<body data-id="TL-012" data-nome="Favoritos" data-aba="favoritos" data-raiz="../index.html">
+<header class="cab"><span class="titulo t-titulo">Favoritos</span><a class="btn-icone" href="13-carrinho.html" aria-label="Carrinho de intenção, 2 itens"><i data-i="cart"></i><span class="selo-n">2</span></a></header>
+<div class="chips"><button class="chip on">Produtos</button><button class="chip">Serviços</button><button class="chip">Lojas</button></div>
+<main class="tela pad mt3" style="padding-bottom:var(--s-6)">
+  <div class="aviso-topo" style="margin:0 calc(var(--s-4)*-1) var(--s-3)"><i data-i="info" data-c="p"></i>Seus favoritos ficam só neste aparelho. <a class="link prim t-forte" href="03-login.html">Entre</a> para guardá-los na conta.</div>
+  <div class="grade">
+    <a class="cartao prod" href="09-produto.html"><div class="foto"><i data-i="image"></i></div><button class="coracao on" aria-label="Remover dos favoritos"><i data-i="heart"></i></button><div class="corpo"><span class="nome">Pão de queijo congelado 1 kg</span><span class="t-leg suave">Sabor da Vó Salgados</span><span class="preco">R$ 34,90</span></div></a>
+    <a class="cartao prod" href="09-produto.html"><div class="foto"><i data-i="image"></i></div><button class="coracao on" aria-label="Remover dos favoritos"><i data-i="heart"></i></button><div class="corpo"><span class="nome">Lasanha bolonhesa 1 kg</span><span class="t-leg suave">Congelados do Zé</span><span class="preco">R$ 42,00</span></div></a>
+  </div>
+</main>
+</body></html>

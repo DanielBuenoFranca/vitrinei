@@ -1,0 +1,30 @@
+﻿<!doctype html>
+<!-- @resumo: Tela TL-006 do desenho do app: conversa com o Vini (baloes, resposta com cartoes de produto, indicador de digitando, campo com voz) e historico de conversas. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conversa com o Vini</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../app.css"><script src="../app.js"></script></head>
+<body data-id="TL-006" data-nome="Conversa com o Vini" data-aba="inicio" data-raiz="../index.html">
+<header class="cab">
+  <a class="btn-icone" href="05-vini.html" aria-label="Voltar"><i data-i="back"></i></a>
+  <div class="avatar vini"><img src="../assets/vini.png" alt=""></div>
+  <div style="flex:1"><div class="t-forte">Vini</div><div class="t-leg suave">Seu assistente de compras</div></div>
+  <button class="btn-icone" aria-label="Histórico de conversas"><i data-i="sliders"></i></button>
+</header>
+<main class="tela pad pilha gap3" style="padding-top:var(--s-2);padding-bottom:var(--s-4)">
+  <div class="balao eu">Preciso de salgados para 30 pessoas no sábado</div>
+  <div class="balao vini">Boa! Para 30 pessoas, uns 150 salgados pequenos costumam bastar. Achei estas opções de quem entrega em Franca:</div>
+  <div class="pilha gap2">
+    <a class="cartao item" href="09-produto.html" style="padding:var(--s-3)"><div class="foto miniatura"><i data-i="image"></i></div><div class="txt"><div class="tit">Coxinha de frango, cento</div><div class="t-leg suave">Sabor da Vó Salgados</div><div class="t-forte prim">R$ 89,00</div></div><i data-i="chevron"></i></a>
+    <a class="cartao item" href="09-produto.html" style="padding:var(--s-3)"><div class="foto miniatura"><i data-i="image"></i></div><div class="txt"><div class="tit">Kit festa 100 salgados</div><div class="t-leg suave">Congelados do Zé</div><div class="t-forte prim">R$ 75,00</div></div><i data-i="chevron"></i></a>
+  </div>
+  <div class="chips" style="padding:2px 0">
+    <a class="chip" href="08-resultados.html">Ver todos os salgados</a>
+    <a class="chip" href="10-servico.html">Prefiro buffet</a>
+  </div>
+  <div class="balao vini"><span class="digitando" aria-label="Vini está digitando"><i></i><i></i><i></i></span></div>
+</main>
+<footer class="barra-acao">
+  <div class="entrada busca" style="flex:1"><input placeholder="Escreva sua pergunta" aria-label="Mensagem para o Vini"></div>
+  <button class="btn-icone" aria-label="Falar" style="background:var(--c-superficie-alt)"><i data-i="mic"></i></button>
+  <button class="btn-icone" aria-label="Enviar" style="background:var(--c-primaria);color:var(--c-sobre-primaria)"><i data-i="send"></i></button>
+</footer>
+</body></html>

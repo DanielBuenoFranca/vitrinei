@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- @resumo: Tela TL-005 do desenho do app: Inicio com o escritorio do Vini (saudacao, sugestoes, campo de pergunta com voz) e atalhos de categorias e destaques perto do usuario. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Início · Vini</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../app.css"><script src="../app.js"></script></head>
+<body data-id="TL-005" data-nome="Início · Escritório do Vini" data-aba="inicio" data-raiz="../index.html">
+<main class="tela">
+  <section class="vini-cena" style="min-height:420px">
+    <div class="fundo"></div>
+    <div class="pilha" style="position:relative;padding:var(--s-3) var(--s-4) var(--s-4);gap:var(--s-3)">
+      <div class="linha">
+        <span class="t-micro prim">Vitrinei · Franca</span>
+        <a class="btn-icone fim" href="13-carrinho.html" aria-label="Carrinho de intenção, 2 itens"><i data-i="cart"></i><span class="selo-n">2</span></a>
+      </div>
+      <div class="centro"><img src="../assets/vini.png" alt="Vini" style="width:132px;filter:drop-shadow(0 0 26px color-mix(in srgb,var(--c-brilho-vini) 55%,transparent))"></div>
+      <div class="vidro centro" style="padding:var(--s-3) var(--s-4)">
+        <div class="t-sub">Boa tarde! O que você procura hoje?</div>
+        <div class="suave t-leg mt2">Pergunte do seu jeito: “salgado para 30 pessoas”.</div>
+      </div>
+      <a class="entrada busca" href="06-conversas.html" style="background:var(--c-superficie-vidro)"><i data-i="chat"></i><span class="suave" style="flex:1">Pergunte ao Vini…</span><span style="color:var(--c-primaria)"><i data-i="mic"></i></span></a>
+    </div>
+  </section>
+
+  <section class="mt3">
+    <div class="chips" aria-label="Sugestões do Vini">
+      <a class="chip" href="08-resultados.html">Salgados para festa</a>
+      <a class="chip" href="08-resultados.html">Congelados</a>
+      <a class="chip" href="08-resultados.html">Doces</a>
+      <a class="chip" href="08-resultados.html">Buffet</a>
+    </div>
+  </section>
+
+  <section class="pad mt4">
+    <div class="linha"><h2 class="t-sub">Perto de você</h2><a class="fim prim t-forte t-leg" href="08-resultados.html" style="min-height:40px;display:flex;align-items:center">Ver tudo</a></div>
+    <div class="grade mt3">
+      <a class="cartao prod" href="09-produto.html"><div class="foto"><i data-i="image"></i></div><button class="coracao on" aria-label="Remover dos favoritos" aria-pressed="true"><i data-i="heart"></i></button><div class="corpo"><span class="nome">Pão de queijo congelado 1 kg</span><span class="t-leg suave">Sabor da Vó Salgados</span><span class="preco">R$ 34,90</span></div></a>
+      <a class="cartao prod" href="09-produto.html"><div class="foto"><i data-i="image"></i></div><button class="coracao" aria-label="Favoritar" aria-pressed="false"><i data-i="heart"></i></button><div class="corpo"><span class="nome">Lasanha bolonhesa 1 kg</span><span class="t-leg suave">Congelados do Zé</span><span class="preco">R$ 42,00</span></div></a>
+    </div>
+  </section>
+
+  <section class="pad mt6" style="padding-bottom:var(--s-6)">
+    <h2 class="t-sub">Serviços em destaque</h2>
+    <a class="cartao item mt3" href="10-servico.html" style="padding:var(--s-3)"><div class="foto miniatura"><i data-i="image"></i></div><div class="txt"><div class="tit">Buffet para festa infantil</div><div class="t-leg suave">Bella Festa · Franca-SP</div><span class="selo ok mt2"><i data-i="star" data-c="p"></i> 4,8</span></div><i data-i="chevron"></i></a>
+  </section>
+</main>
+</body></html>

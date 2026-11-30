@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- @resumo: Tela TL-008 do desenho do app: resultados da pesquisa em grade com filtros por chip (produto/servico), ordenacao e folha de filtros. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resultados</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../app.css"><script src="../app.js"></script></head>
+<body data-id="TL-008" data-nome="Resultados" data-aba="buscar" data-raiz="../index.html">
+<header class="cab"><a class="btn-icone" href="07-busca.html" aria-label="Voltar"><i data-i="back"></i></a><div class="entrada busca" style="flex:1"><i data-i="search"></i><input value="salgados" aria-label="Buscar"></div><a class="btn-icone" href="13-carrinho.html" aria-label="Carrinho de intenção, 2 itens"><i data-i="cart"></i><span class="selo-n">2</span></a></header>
+<div class="chips" style="padding-bottom:var(--s-2)">
+  <button class="chip on"><i data-i="check" data-c="p"></i>Tudo</button><button class="chip">Produtos</button><button class="chip">Serviços</button><button class="chip" onclick="document.getElementById('f').hidden=false"><i data-i="filter" data-c="p"></i>Filtros</button>
+</div>
+<main class="tela pad" style="padding-bottom:var(--s-6)">
+  <div class="linha mt2"><span class="t-leg suave">24 resultados em Franca</span><span class="fim t-leg t-forte prim">Mais próximos</span></div>
+  <div class="grade mt3">
+    <a class="cartao prod" href="09-produto.html"><div class="foto"><i data-i="image"></i></div><button class="coracao" aria-label="Favoritar"><i data-i="heart"></i></button><div class="corpo"><span class="nome">Coxinha de frango, cento</span><span class="t-leg suave">Sabor da Vó Salgados</span><span class="preco">R$ 89,00</span></div></a>
+    <a class="cartao prod" href="09-produto.html"><div class="foto"><i data-i="image"></i></div><button class="coracao on" aria-label="Remover dos favoritos"><i data-i="heart"></i></button><div class="corpo"><span class="nome">Pão de queijo congelado 1 kg</span><span class="t-leg suave">Sabor da Vó Salgados</span><span class="preco">R$ 34,90</span></div></a>
+    <a class="cartao prod" href="09-produto.html"><div class="foto"><i data-i="image"></i></div><button class="coracao" aria-label="Favoritar"><i data-i="heart"></i></button><div class="corpo"><span class="nome">Kit festa 100 salgados</span><span class="t-leg suave">Congelados do Zé</span><span class="preco">R$ 75,00</span></div></a>
+    <a class="cartao prod" href="10-servico.html"><div class="foto"><i data-i="image"></i><span class="selo prim" style="position:absolute;left:6px;top:6px">Serviço</span></div><button class="coracao" aria-label="Favoritar"><i data-i="heart"></i></button><div class="corpo"><span class="nome">Buffet para festa infantil</span><span class="t-leg suave">Bella Festa</span><span class="preco" style="font-size:14px">a partir de R$ 45/pessoa</span></div></a>
+  </div>
+</main>
+<div id="f" hidden>
+  <div class="veu" onclick="document.getElementById('f').hidden=true"></div>
+  <div class="folha pilha gap4" role="dialog" aria-label="Filtros">
+    <div class="linha"><b class="t-sub">Filtros</b><button class="btn-icone fim" aria-label="Fechar" onclick="document.getElementById('f').hidden=true"><i data-i="x"></i></button></div>
+    <div><div class="t-forte">Ordenar por</div><div class="chips mt2" style="padding:0;flex-wrap:wrap"><span class="chip on">Mais próximos</span><span class="chip">Menor preço</span><span class="chip">Melhor avaliados</span></div></div>
+    <div><div class="t-forte">Entrega</div><div class="chips mt2" style="padding:0"><span class="chip">Retirada</span><span class="chip">Entrega do fornecedor</span></div></div>
+    <button class="btn btn-prim" onclick="document.getElementById('f').hidden=true">Ver 24 resultados</button>
+  </div>
+</div>
+</body></html>

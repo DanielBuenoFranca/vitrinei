@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- @resumo: Tela TL-004 do desenho do app: recuperar senha por e-mail, com o estado de confirmacao de envio. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Recuperar senha</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../app.css"><script src="../app.js"></script></head>
+<body data-id="TL-004" data-nome="Recuperar senha" data-raiz="../index.html">
+<header class="cab"><a class="btn-icone" href="03-login.html" aria-label="Voltar"><i data-i="back"></i></a><span class="titulo">Recuperar senha</span></header>
+<main class="tela pad pilha gap4">
+  <p class="suave">Informe o e-mail da conta. Enviaremos um link para criar uma nova senha.</p>
+  <div class="campo"><label for="e">E-mail</label><div class="entrada"><i data-i="mail"></i><input id="e" type="email" placeholder="voce@email.com"></div></div>
+  <button class="btn btn-prim" type="button" onclick="document.getElementById('ok').hidden=false;this.classList.add('off')">Enviar link</button>
+  <div id="ok" hidden class="vidro pad pilha gap2" style="padding-top:var(--s-4);padding-bottom:var(--s-4)">
+    <div class="linha gap2"><span style="color:var(--c-sucesso)"><i data-i="check"></i></span><b>Link enviado</b></div>
+    <p class="suave t-leg">Se o e-mail estiver cadastrado, você receberá o link em alguns minutos. Olhe também o spam. A mensagem é a mesma para qualquer e-mail, por segurança.</p>
+    <a class="btn btn-sec peq" href="03-login.html">Voltar ao login</a>
+  </div>
+</main>
+</body></html>

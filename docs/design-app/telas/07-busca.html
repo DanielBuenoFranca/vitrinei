@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- @resumo: Tela TL-007 do desenho do app: pesquisa por texto e voz, buscas recentes, categorias e sugestoes do Vini. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buscar</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../app.css"><script src="../app.js"></script></head>
+<body data-id="TL-007" data-nome="Pesquisa" data-aba="buscar" data-raiz="../index.html">
+<header class="cab" style="padding-top:var(--s-3)"><div class="entrada busca" style="flex:1"><i data-i="search"></i><input placeholder="Produtos, serviços, lojas" aria-label="Buscar" autofocus><span style="color:var(--c-primaria)"><i data-i="mic"></i></span></div></header>
+<main class="tela pad pilha gap4" style="padding-bottom:var(--s-6)">
+  <section>
+    <div class="linha"><h2 class="t-sub">Recentes</h2><button class="fim prim t-forte t-leg" style="min-height:40px">Limpar</button></div>
+    <div class="pilha mt2">
+      <a class="item" href="08-resultados.html" style="padding-left:0;padding-right:0"><i data-i="search" data-c="p"></i><span class="txt">pão de queijo</span><i data-i="x" data-c="p"></i></a>
+      <a class="item" href="08-resultados.html" style="padding-left:0;padding-right:0"><i data-i="search" data-c="p"></i><span class="txt">buffet infantil</span><i data-i="x" data-c="p"></i></a>
+    </div>
+  </section>
+  <section>
+    <h2 class="t-sub">Categorias</h2>
+    <div class="grade mt3">
+      <a class="cartao item" href="08-resultados.html"><i data-i="bag"></i><span class="tit">Salgados</span></a>
+      <a class="cartao item" href="08-resultados.html"><i data-i="bag"></i><span class="tit">Congelados</span></a>
+      <a class="cartao item" href="08-resultados.html"><i data-i="bag"></i><span class="tit">Doces</span></a>
+      <a class="cartao item" href="08-resultados.html"><i data-i="tool"></i><span class="tit">Serviços</span></a>
+    </div>
+  </section>
+  <a class="vidro linha gap3" href="06-conversas.html" style="padding:var(--s-3) var(--s-4);min-height:64px">
+    <div class="avatar vini"><img src="../assets/vini.png" alt=""></div>
+    <div class="txt" style="flex:1"><div class="t-forte">Não achou?</div><div class="t-leg suave">Peça ao Vini que procure para você.</div></div><i data-i="chevron"></i>
+  </a>
+</main>
+</body></html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- @resumo: Tela TL-013 do desenho do app: carrinho de intencao agrupado por fornecedor (quantidade, remover, estimativa sem cobranca); cada fornecedor vira uma solicitacao comercial. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carrinho de intenção</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../app.css"><script src="../app.js"></script></head>
+<body data-id="TL-013" data-nome="Carrinho de intenção" data-raiz="../index.html">
+<header class="cab"><a class="btn-icone" href="08-resultados.html" aria-label="Voltar"><i data-i="back"></i></a><span class="titulo">Minha solicitação</span></header>
+<main class="tela pad pilha gap4" style="padding-bottom:var(--s-6)">
+  <div class="vidro linha gap3" style="padding:var(--s-3) var(--s-4)"><i data-i="info"></i><span class="t-leg">Nada é cobrado agora. Você envia o pedido ao fornecedor e combinam pagamento e entrega.</span></div>
+  <section class="cartao">
+    <div class="item"><div class="avatar"><i data-i="store"></i></div><div class="txt"><div class="tit">Sabor da Vó Salgados</div><div class="t-leg suave">Franca-SP</div></div></div>
+    <div class="item" style="align-items:flex-start;flex-wrap:wrap">
+      <div class="foto miniatura"><i data-i="image"></i></div>
+      <div class="txt"><div class="tit">Pão de queijo congelado 1 kg</div><div class="t-leg suave">R$ 34,90 cada</div>
+        <div class="linha gap2 mt2"><button class="btn-icone" style="border:1.5px solid var(--c-borda-forte)" aria-label="Diminuir"><i data-i="minus"></i></button><b style="min-width:24px;text-align:center">2</b><button class="btn-icone" style="border:1.5px solid var(--c-borda-forte)" aria-label="Aumentar"><i data-i="plus"></i></button>
+        <button class="btn-icone fim" aria-label="Remover item" style="color:var(--c-perigo)"><i data-i="trash"></i></button></div></div>
+    </div>
+    <div class="item"><span class="suave">Estimativa</span><b class="fim">R$ 69,80</b></div>
+  </section>
+  <section class="cartao">
+    <div class="item"><div class="avatar"><i data-i="store"></i></div><div class="txt"><div class="tit">Bella Festa</div><div class="t-leg suave">Serviço · orçamento sob consulta</div></div></div>
+    <div class="item"><div class="foto miniatura"><i data-i="image"></i></div><div class="txt"><div class="tit">Buffet para festa infantil</div><div class="t-leg suave">a partir de R$ 45/pessoa</div></div><button class="btn-icone" aria-label="Remover item" style="color:var(--c-perigo)"><i data-i="trash"></i></button></div>
+  </section>
+  <p class="t-leg suave centro">2 fornecedores = 2 solicitações separadas.</p>
+</main>
+<footer class="barra-acao"><div class="pilha" style="flex:1"><span class="t-leg suave">Itens</span><b>3</b></div><a class="btn btn-prim" href="14-solicitacao.html" style="flex:2">Continuar</a></footer>
+</body></html>

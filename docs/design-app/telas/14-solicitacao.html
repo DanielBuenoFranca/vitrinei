@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- @resumo: Tela TL-014 do desenho do app: solicitacao comercial ao fornecedor (resumo, retirada ou entrega, data, mensagem, celular de contato) com envio, exigindo login; sem pagamento. -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enviar solicitação</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../app.css"><script src="../app.js"></script></head>
+<body data-id="TL-014" data-nome="Solicitação comercial" data-raiz="../index.html">
+<header class="cab"><a class="btn-icone" href="13-carrinho.html" aria-label="Voltar"><i data-i="back"></i></a><span class="titulo">Enviar solicitação</span></header>
+<main class="tela pad pilha gap4" style="padding-bottom:var(--s-6)">
+  <section class="cartao">
+    <div class="item"><div class="avatar"><i data-i="store"></i></div><div class="txt"><div class="tit">Sabor da Vó Salgados</div><div class="t-leg suave">2 × Pão de queijo congelado 1 kg</div></div><b>R$ 69,80</b></div>
+  </section>
+  <div class="campo"><label>Como prefere receber?</label>
+    <div class="chips" style="padding:0"><button class="chip on"><i data-i="check" data-c="p"></i>Retirar na loja</button><button class="chip">Entrega</button></div></div>
+  <div class="campo"><label for="d">Para quando? (opcional)</label><div class="entrada"><input id="d" placeholder="Ex.: sábado, 14h"></div></div>
+  <div class="campo"><label for="m">Mensagem ao fornecedor</label><div class="entrada" style="align-items:flex-start;padding-top:var(--s-2)"><textarea id="m" rows="3" placeholder="Alguma observação?" style="flex:1;background:none;border:0;outline:0;color:inherit;font:inherit;resize:none"></textarea></div></div>
+  <div class="campo"><label for="c">Celular para retorno</label><div class="entrada"><i data-i="phone"></i><input id="c" type="tel" value="(16) 90000-0000"></div><span class="ajuda">O fornecedor verá este número para responder.</span></div>
+  <div class="vidro linha gap3" style="padding:var(--s-3) var(--s-4)"><i data-i="shield"></i><span class="t-leg">Pagamento e entrega são combinados diretamente com o fornecedor. O Vitrinei não cobra nada neste pedido.</span></div>
+</main>
+<footer class="barra-acao"><a class="btn btn-prim" href="14b-confirmacao.html">Enviar solicitação</a></footer>
+</body></html>

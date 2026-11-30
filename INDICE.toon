@@ -1,7 +1,7 @@
 gerado_por: scripts/gerar-indice.mjs (não editar à mão; rode `node scripts/gerar-indice.mjs`)
 descricao: "Mapa do código do Vitrinei. Uma linha por arquivo ou pasta. Listas separadas por \";\". depende = outras features importadas. tabelas = tabelas do banco (.from), rpc:<função SQL> e fn:<edge function> usadas. Resumo vazio = arquivo ainda sem @resumo."
-total: 150
-modulos[150]{caminho,tipo,resumo,depende,tabelas}:
+total: 151
+modulos[151]{caminho,tipo,resumo,depende,tabelas}:
   .githooks/commit-msg,infra,"Hook commit-msg do git (ativo por core.hooksPath): acrescenta o trailer Co-Authored-By de MarcalSPedro via scripts/hooks/commit-msg.mjs.",,
   .githooks/pre-commit,infra,"Hook pre-commit do git (ativo por core.hooksPath): regenera o INDICE.toon e bloqueia arquivo novo sem @resumo, via scripts/hooks/pre-commit.mjs.",,
   .github/workflows/ci.yml,infra,"CI do GitHub Actions: índice em dia, typecheck, lint (não bloqueante até zerar o baseline), testes e build a cada PR para a main (a hml não tem CI por enquanto).",,
@@ -9,6 +9,7 @@ modulos[150]{caminho,tipo,resumo,depende,tabelas}:
   docker-compose.yml,infra,"Compose do frontend: serviço web (Vite com hot reload, porta 8080) e web-prod (nginx, profile preview, porta 8081). O Supabase local sobe pela CLI (npm run local:up).",,
   docs/INDICE.toon,docs,"Índice dos documentos de produto, decisões e planos (mantido à mão, com sinônimos). Consulte depois deste índice quando a pergunta for de produto ou de plano.",,
   nginx.conf,infra,"Config do nginx do container prod: fallback SPA para o BrowserRouter, cache longo em /assets e index.html sem cache.",,
+  scripts/design/gerar-tokens.mjs,infra,"Gera docs/design-app/tokens.css a partir de mobile-tokens.json (fonte unica dos tokens do app mobile) e confere o contraste AA dos pares de cor; sai com erro se algum falhar.",,
   scripts/gerar-indice.mjs,infra,"Gera o INDICE.toon da raiz (mapa do código: arquivo, tipo, resumo, dependências entre features e tabelas usadas).",,fn:x;rpc:x;x
   scripts/guia/extrair_dados.py,infra,"Gera public/guia/js/data/*.js a partir dos 8 documentos do Daniel (PDF e DOCX) e confere cada catalogo com a contagem declarada no proprio documento (guia /guia).",,
   scripts/guia/extrair_texto.py,infra,"Le PDF e DOCX em linhas de texto normalizadas (colunas de tabela separadas por ' | '); usado por extrair_dados.py do guia /guia.",,
