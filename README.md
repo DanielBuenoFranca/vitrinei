@@ -34,3 +34,7 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Repositórios do Vitrinei
+
+Este repo é o web/PWA sincronizado com o Lovable, com o Supabase junto. A documentação, as regras de negócio e as decisões estão em `vitrinei-ai/vitrinei-conhecimento`; o app mobile e o desenho dele, em `vitrinei-ai/vitrinei-app`. Veja o quadro completo no README do `vitrinei-conhecimento` (D22).
