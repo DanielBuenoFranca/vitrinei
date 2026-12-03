@@ -15,9 +15,9 @@
     <h1 class="t-display centro" style="color:var(--c-texto)">Tudo o que a sua cidade faz, na palma da mão</h1>
     <p class="centro suave">Produtos e serviços de quem produz perto de você. O Vini ajuda a achar o que precisa.</p>
     <div class="pilha gap3 mt2">
-      <a class="btn btn-prim" href="03-login.html">Entrar</a>
-      <a class="btn btn-sec" href="02-cadastro.html">Criar conta</a>
-      <a class="btn btn-fantasma" href="05-vini.html">Explorar sem conta</a>
+      <a class="btn btn-prim" href="03-login.html" onclick="localStorage.removeItem('vit-app-visitante')">Entrar</a>
+      <a class="btn btn-sec" href="02-cadastro.html" onclick="localStorage.removeItem('vit-app-visitante')">Criar conta</a>
+      <a class="btn btn-fantasma" href="05-vini.html" onclick="localStorage.setItem('vit-app-visitante','1')">Explorar sem conta</a>
     </div>
   </div>
 </main>

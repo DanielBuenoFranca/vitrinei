@@ -22,6 +22,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tela::-webkit-scrollbar{display:none}
 .pad{padding:0 var(--s-4)}
 .pilha{display:flex;flex-direction:column}
+.tela.pilha>.cartao,.tela.pilha>.balao{flex-shrink:0}
 .linha{display:flex;align-items:center}
 .gap1{gap:var(--s-1)}.gap2{gap:var(--s-2)}.gap3{gap:var(--s-3)}.gap4{gap:var(--s-4)}
 .fim{margin-left:auto}
@@ -140,6 +141,49 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .digitando i{width:7px;height:7px;border-radius:50%;background:var(--c-texto-suave);animation:pulo 1s infinite}
 .digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
 @keyframes pulo{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+
+[hidden]{display:none!important}
+.chips.quebra{flex-wrap:wrap;overflow:visible}
+.chips.quebra .chip{white-space:normal;text-align:left}
+
+/* ── rodada 2 (feedback do Dani): agenda, urgente, conversa com fornecedor, inicios ── */
+.opcao{display:flex;align-items:center;gap:var(--s-3);min-height:56px;padding:var(--s-2) var(--s-4);border:1.5px solid var(--c-borda-forte);border-radius:var(--r-md);background:var(--c-superficie);cursor:pointer}
+.opcao input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--c-borda-forte);background:transparent;flex:none;margin:0}
+.opcao input:checked{border-color:var(--c-primaria);background:var(--c-primaria);box-shadow:inset 0 0 0 4px var(--c-superficie)}
+.opcao .txt{flex:1;min-width:0}
+.opcao:has(input:checked){border-color:var(--c-primaria);background:color-mix(in srgb,var(--c-primaria) 12%,var(--c-superficie))}
+.opcao:has(input:focus-visible){box-shadow:0 0 0 3px color-mix(in srgb,var(--c-foco) 30%,transparent)}
+.selo.urgente{color:var(--c-perigo);border-color:var(--c-perigo)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .dia-sem{font-size:12px;font-weight:700;color:var(--c-texto-suave);min-height:24px;display:flex;align-items:center;justify-content:center}
+.cal button{min-height:var(--toque-min);border-radius:var(--r-md);font-weight:700;border:1.5px solid var(--c-borda-forte);background:var(--c-superficie)}
+.cal button[disabled]{opacity:.35;border-color:transparent;background:none;cursor:default}
+.cal button[aria-pressed="true"]{background:var(--c-primaria);color:var(--c-sobre-primaria);border-color:var(--c-primaria)}
+.cal .vazio-dia{min-height:var(--toque-min)}
+.balao.forn{background:var(--c-superficie-alt);border:1px solid var(--c-borda);border-bottom-left-radius:4px;align-self:flex-start}
+.balao.bloq{background:color-mix(in srgb,var(--c-aviso) 14%,var(--c-superficie));border:1px solid var(--c-aviso);align-self:flex-end;font-size:var(--t-legenda-size)}
+.balao .hora{display:block;font-size:12px;color:var(--c-texto-suave);margin-top:2px}
+.balao.eu .hora{color:inherit;opacity:.85}
+.sugestao{display:flex;gap:var(--s-3);align-items:flex-start;padding:var(--s-3) var(--s-4);border-top:1px solid var(--c-borda);background:color-mix(in srgb,var(--c-primaria) 8%,var(--c-superficie))}
+.sugestao .txt{flex:1;min-width:0}
+
+/* Inicio Escritorio: cena de tela cheia com botoes flutuantes */
+.vini-cena.cheia{display:flex;flex-direction:column;color:#fff}
+.vini-cena.cheia .fundo::after{background:linear-gradient(180deg,rgba(5,7,11,.35) 0%,rgba(5,7,11,.05) 40%,rgba(5,7,11,.85) 100%)}
+.vini-cena.cheia>.palco{position:relative;flex:1;display:flex;flex-direction:column;padding:var(--s-3) var(--s-4) var(--s-4);min-height:100%}
+.col-flutuante{position:absolute;right:var(--s-3);top:96px;display:flex;flex-direction:column;gap:var(--s-2);padding:var(--s-2);border-radius:var(--r-xl);background:var(--c-superficie-vidro);border:1px solid color-mix(in srgb,var(--c-brilho-vini) 28%,transparent)}
+.col-flutuante .btn-icone{color:var(--c-primaria)}
+.mic-grande{width:64px;height:64px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--c-primaria),var(--c-destaque));color:#090d15;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.mic-grande .i{width:28px;height:28px}
+.vini-cena.cheia .entrada.busca{background:var(--c-superficie-vidro);color:var(--c-texto)}
+
+/* Inicio Classico: cartao unico do Vini e categorias */
+.cartao-vini{display:flex;gap:var(--s-3);align-items:center;padding:var(--s-4);border-radius:var(--r-xl);background:var(--c-superficie-vidro);border:1px solid color-mix(in srgb,var(--c-brilho-vini) 28%,transparent)}
+.cartao-vini img{width:84px;flex:none}
+.cat-linha{display:flex;gap:var(--s-3);overflow-x:auto;scrollbar-width:none;padding:2px var(--s-4)}
+.cat-linha::-webkit-scrollbar{display:none}
+.cat{flex:none;width:88px;min-height:88px;border-radius:var(--r-lg);background:var(--c-superficie);border:1px solid var(--c-borda);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-2);padding:var(--s-2);font-size:12px;font-weight:700;text-align:center}
+.cat .i{width:28px;height:28px;color:var(--c-primaria)}
 
 /* ── catalogo de componentes (componentes.html) ── */
 .doc{max-width:980px;width:100%;display:flex;flex-direction:column;gap:var(--s-6)}

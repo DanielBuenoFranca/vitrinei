@@ -10,8 +10,8 @@
   <div class="campo"><label for="e">E-mail</label><div class="entrada"><i data-i="mail"></i><input id="e" type="email" placeholder="voce@email.com" autocomplete="email"></div></div>
   <div class="campo"><label for="s">Senha</label><div class="entrada"><i data-i="lock"></i><input id="s" type="password" placeholder="Sua senha" autocomplete="current-password"><i data-i="eye"></i></div></div>
   <a class="prim t-forte t-leg" href="04-recuperar.html" style="align-self:flex-end;min-height:40px;display:flex;align-items:center">Esqueci a senha</a>
-  <a class="btn btn-prim" href="05-vini.html">Entrar</a>
-  <a class="btn btn-fantasma" href="05-vini.html">Continuar sem conta</a>
+  <a class="btn btn-prim" href="05-vini.html" onclick="localStorage.removeItem('vit-app-visitante')">Entrar</a>
+  <a class="btn btn-fantasma" href="05-vini.html" onclick="localStorage.setItem('vit-app-visitante','1')">Continuar como visitante</a>
   <p class="centro suave t-leg">Novo por aqui? <a class="link prim t-forte" href="02-cadastro.html">Criar conta</a></p>
 </main>
 </body></html>

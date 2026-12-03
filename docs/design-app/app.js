@@ -1,8 +1,14 @@
-// @resumo: Script do desenho do app mobile: monta a moldura do celular, a barra de abas e a bancada (voltar ao mapa, tema espacial/comercial lembrado), e troca <i data-i="nome"> por icones SVG inline.
+// @resumo: Script do desenho do app mobile: monta a moldura do celular, a barra de abas e a bancada (voltar ao mapa, tema, modo de inicio Escritorio/Classico, modo visitante com precos ocultos e painel do Vini), e troca <i data-i="nome"> por icones SVG inline.
 ;(function () {
   var CHAVE = 'vit-app-tema'
   var tema = localStorage.getItem(CHAVE) || 'espacial'
   document.documentElement.setAttribute('data-theme', tema)
+
+  // preferencias do desenho (ficam no aparelho): estilo de inicio e modo visitante
+  var PREFS = { 'vit-app-tema': 'espacial', 'vit-app-inicio': 'escritorio' }
+  var INICIO = localStorage.getItem('vit-app-inicio') || 'escritorio'
+  var VISITANTE = localStorage.getItem('vit-app-visitante') === '1'
+  function paginaInicio() { return INICIO === 'classico' ? '05b-inicio-classico.html' : '05-vini.html' }
 
   var P = {
     home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
@@ -38,7 +44,12 @@
     tool: '<path d="M14.7 6.3a4 4 0 005 5L21 13l-8 8-3-3 8-8zM3 21l5-5"/>',
     bag: '<path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 016 0"/>',
     shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
-    sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>'
+    sliders: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+    calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+    truck: '<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+    bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    headset: '<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/><path d="M19 20a4 4 0 01-4 2h-2"/>',
+    ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>'
   }
   window.ICONES = P
 
@@ -52,6 +63,86 @@
       t.innerHTML = icone(el.getAttribute('data-i'), el.getAttribute('data-c'))
       el.replaceWith(t.firstChild)
     })
+  }
+
+  // telas de entrada: o modo visitante nao se aplica a elas
+  var ENTRADA = ['TL-001', 'TL-002', 'TL-003', 'TL-004']
+  var ACOES_RESTRITAS = '.coracao,[aria-label="Favoritar"],[aria-label="Remover dos favoritos"],.barra-acao a[href$="13-carrinho.html"],a[href$="14-solicitacao.html"],a[href$="14b-confirmacao.html"]'
+
+  function abrirPainelVisitante(cel) {
+    if (cel.querySelector('.folha')) return
+    var v = document.createElement('div')
+    v.className = 'veu'
+    var f = document.createElement('div')
+    f.className = 'folha'
+    f.setAttribute('role', 'dialog')
+    f.setAttribute('aria-modal', 'true')
+    f.setAttribute('aria-label', 'Crie sua conta para continuar')
+    f.innerHTML =
+      '<div class="linha gap3"><div class="avatar vini anel"><img src="../assets/vini.png" alt=""></div>' +
+      '<div><div class="t-sub">Quase lá!</div><div class="t-leg suave">Sou o Vini. Com a sua conta eu faço isso por você.</div></div></div>' +
+      '<ul class="pilha gap2 mt3" style="list-style:none">' +
+      '<li class="linha gap2"><i data-i="check" data-c="p"></i><span>Ver preços e condições de cada fornecedor</span></li>' +
+      '<li class="linha gap2"><i data-i="check" data-c="p"></i><span>Pedir direto ao fornecedor, conversando pelo app</span></li>' +
+      '<li class="linha gap2"><i data-i="check" data-c="p"></i><span>Guardar favoritos e acompanhar seus pedidos</span></li></ul>' +
+      '<div class="pilha gap2 mt4">' +
+      '<a class="btn btn-prim" href="02-cadastro.html" data-sai-visitante>Criar conta para continuar</a>' +
+      '<a class="btn btn-sec" href="03-login.html" data-sai-visitante>Já tenho conta</a>' +
+      '<button class="btn btn-fantasma" type="button" data-fecha>Continuar explorando</button></div>'
+    cel.appendChild(v)
+    cel.appendChild(f)
+    trocarIcones(f)
+    var fechar = function () { v.remove(); f.remove() }
+    v.addEventListener('click', fechar)
+    f.querySelector('[data-fecha]').addEventListener('click', fechar)
+    ;[].forEach.call(f.querySelectorAll('[data-sai-visitante]'), function (a) {
+      a.addEventListener('click', function () { localStorage.removeItem('vit-app-visitante') })
+    })
+  }
+
+  // inicio escolhido, trechos por perfil, chips de preferencia e visitante
+  function aplicarModos(b, cel) {
+    ;[].forEach.call(cel.querySelectorAll('a[href$="05-vini.html"]'), function (a) {
+      if (!a.hasAttribute('data-fixo')) a.setAttribute('href', a.getAttribute('href').replace('05-vini.html', paginaInicio()))
+    })
+    ;[].forEach.call(cel.querySelectorAll('[data-so-visitante]'), function (el) { el.hidden = !VISITANTE })
+    ;[].forEach.call(cel.querySelectorAll('[data-so-membro]'), function (el) { el.hidden = VISITANTE })
+    ;[].forEach.call(cel.querySelectorAll('[data-pref]'), function (el) {
+      var chave = el.getAttribute('data-pref')
+      var atual = localStorage.getItem(chave) || PREFS[chave]
+      var on = atual === el.getAttribute('data-val')
+      el.classList.toggle('on', on)
+      el.setAttribute('aria-pressed', on ? 'true' : 'false')
+      el.addEventListener('click', function () {
+        localStorage.setItem(chave, el.getAttribute('data-val'))
+        location.reload()
+      })
+    })
+
+    if (!VISITANTE || ENTRADA.indexOf(b.getAttribute('data-id')) !== -1) return
+    var w = document.createTreeWalker(cel, NodeFilter.SHOW_TEXT)
+    var nos = []
+    var n
+    while ((n = w.nextNode())) { if (/R\$\s?[\d.,]+/.test(n.nodeValue)) nos.push(n) }
+    nos.forEach(function (t) { t.nodeValue = t.nodeValue.replace(/R\$\s?[\d.,]+/g, 'R$ ••,••') })
+    var tela = cel.querySelector('.tela')
+    if (tela && !cel.querySelector('.aviso-visitante')) {
+      var av = document.createElement('button')
+      av.type = 'button'
+      av.className = 'aviso-topo aviso-visitante'
+      av.style.cssText = 'width:100%;text-align:left;flex:none'
+      av.innerHTML = '<i data-i="lock" data-c="p"></i><span style="flex:1">Você está como visitante: preços ocultos.</span><b class="prim">Liberar</b>'
+      av.addEventListener('click', function () { abrirPainelVisitante(cel) })
+      tela.parentNode.insertBefore(av, tela)
+    }
+    cel.addEventListener('click', function (e) {
+      var alvo = e.target.closest ? e.target.closest(ACOES_RESTRITAS) : null
+      if (alvo && !alvo.hasAttribute('data-sai-visitante')) {
+        e.preventDefault()
+        e.stopPropagation()
+        abrirPainelVisitante(cel)
+      }
+    }, true)
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -81,7 +172,8 @@
       '<a href="' + (b.getAttribute('data-raiz') || 'index.html') + '">← Mapa</a>' +
       '<span class="id">' + (b.getAttribute('data-id') || '') + '</span>' +
       '<span>' + (b.getAttribute('data-nome') || document.title) + '</span>' +
-      '<button type="button" id="troca-tema"></button>'
+      '<button type="button" id="troca-tema"></button>' +
+      '<button type="button" id="troca-visitante"></button>'
     var cel = document.createElement('div')
     cel.className = 'celular'
     var st = document.createElement('div')
@@ -92,7 +184,7 @@
 
     var aba = b.getAttribute('data-aba')
     if (aba) {
-      var itens = [['inicio', 'home', 'Início', '05-vini.html'], ['buscar', 'search', 'Buscar', '07-busca.html'], ['favoritos', 'heart', 'Favoritos', '12-favoritos.html'], ['perfil', 'user', 'Perfil', '15-perfil.html']]
+      var itens = [['inicio', 'home', 'Início', paginaInicio()], ['buscar', 'search', 'Buscar', '07-busca.html'], ['favoritos', 'heart', 'Favoritos', '12-favoritos.html'], ['perfil', 'user', 'Perfil', '15-perfil.html']]
       var nav = document.createElement('nav')
       nav.className = 'abas'
       nav.setAttribute('aria-label', 'Navegação principal')
@@ -103,7 +195,17 @@
     }
     b.appendChild(banc)
     b.appendChild(cel)
+    aplicarModos(b, cel)
     trocarIcones(b)
+
+    var bv = document.getElementById('troca-visitante')
+    bv.textContent = VISITANTE ? 'Visitante: sim' : 'Visitante: não'
+    bv.setAttribute('aria-pressed', VISITANTE ? 'true' : 'false')
+    bv.addEventListener('click', function () {
+      if (VISITANTE) localStorage.removeItem('vit-app-visitante')
+      else localStorage.setItem('vit-app-visitante', '1')
+      location.reload()
+    })
 
     var btn = document.getElementById('troca-tema')
     function rotulo() { btn.innerHTML = (tema === 'espacial' ? icone('sun', 'p') + ' Tema claro' : icone('moon', 'p') + ' Tema escuro') }

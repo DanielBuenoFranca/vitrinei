@@ -24,11 +24,22 @@
 
   <section><h2>Tipografia</h2><div class="cartao" style="padding:16px;display:flex;flex-direction:column;gap:8px">
     <div class="t-display">Display 28/34 · Vitrinei</div><div class="t-titulo">Título 22/28</div><div class="t-sub">Subtítulo 17/24</div>
-    <div>Corpo 15/22 — texto corrido das telas.</div><div class="t-forte">Corpo forte 15/22</div><div class="t-leg suave">Legenda 13/18</div><div class="t-micro suave">Micro 12/16</div></div></section>
+    <div>Corpo 15/22 — texto corrido das telas.</div><div class="t-forte">Corpo forte 15/22</div><div class="t-leg suave">Legenda 13/18</div><div class="t-micro suave">Micro 12/16</div></div>
+    <p class="suave mt3" style="margin-top:12px">Família tipográfica é o estilo da letra de todos os textos do app. O desenho usa uma só, <b>Plus Jakarta Sans</b> (normal e negrito), para o app ficar leve e consistente. Comparação com a letra neutra do sistema:</p>
+    <div class="amostras" style="margin-top:12px">
+      <div class="caixa"><span class="rotulo">Plus Jakarta Sans (a do app)</span><div class="t-titulo">Pão de queijo, 2 un.</div><div>Retirada quinta, a partir das 9h. 0123456789</div></div>
+      <div class="caixa"><span class="rotulo">Letra do sistema (Roboto)</span><div class="t-titulo" style="font-family:Roboto,Arial,sans-serif">Pão de queijo, 2 un.</div><div style="font-family:Roboto,Arial,sans-serif">Retirada quinta, a partir das 9h. 0123456789</div></div>
+    </div></section>
+
+  <section><h2>Agenda, urgência e conversa</h2><div class="amostras">
+    <div class="caixa"><span class="rotulo">Opção de data (marcada e normal)</span><label class="opcao"><input type="radio" name="x" checked><span class="txt"><b>Qui 03/12</b> · a partir das 9h</span><span class="selo prim">Sugerido</span></label><label class="opcao"><input type="radio" name="x"><span class="txt"><b>Sex 04/12</b> · 9h às 17h</span></label></div>
+    <div class="caixa"><span class="rotulo">Urgente e sugestão do Vini</span><span class="selo urgente"><i data-i="bolt" data-c="p"></i>Urgente</span><div class="sugestao" style="border:1px solid var(--c-borda);border-radius:var(--r-md)"><i data-i="calendar" data-c="p"></i><div class="txt"><div class="t-forte">Vini sugere: Qui 03/12</div><div class="t-leg suave">Juntei os itens numa data só.</div></div></div></div>
+    <div class="caixa"><span class="rotulo">Conversa com o fornecedor</span><div class="balao forn">Pode sim, te espero às 10h.</div><div class="balao bloq"><i data-i="ban" data-c="p"></i> <b>Mensagem não enviada.</b> Contatos externos não podem ser compartilhados.</div></div>
+  </div></section>
 
   <section><h2>Botões</h2><div class="amostras">
     <div class="caixa"><span class="rotulo">Primário · padrão</span><button class="btn btn-prim">Enviar solicitação</button><span class="rotulo">desabilitado</span><button class="btn btn-prim off">Enviar solicitação</button><span class="rotulo">carregando</span><button class="btn btn-prim carregando">Enviando</button></div>
-    <div class="caixa"><span class="rotulo">Secundário</span><button class="btn btn-sec">Sair</button><span class="rotulo">Contorno</span><button class="btn btn-contorno">Falar com a loja</button><span class="rotulo">Fantasma</span><button class="btn btn-fantasma">Explorar sem conta</button></div>
+    <div class="caixa"><span class="rotulo">Secundário</span><button class="btn btn-sec">Sair</button><span class="rotulo">Contorno</span><button class="btn btn-contorno">Perguntar ao Vini</button><span class="rotulo">Fantasma</span><button class="btn btn-fantasma">Explorar sem conta</button></div>
     <div class="caixa"><span class="rotulo">Perigo</span><button class="btn btn-perigo">Excluir conta</button><span class="rotulo">Pequeno</span><button class="btn btn-prim peq">Tentar de novo</button><span class="rotulo">Ícone (48×48)</span><div class="linha gap2"><button class="btn-icone" aria-label="Carrinho"><i data-i="cart"></i></button><button class="btn-icone" aria-label="Voz"><i data-i="mic"></i></button></div></div>
   </div></section>
 

@@ -1,15 +1,17 @@
 <!-- @resumo: Design system do app mobile Vitrinei (consumidor, V1A): principios, tokens, tipografia, componentes, navegacao, acessibilidade, regras de implementacao em React Native e pendencias de asset. -->
 # Design system do app Vitrinei (consumidor)
 
-Versão 0.1, aguardando aprovação. Protótipo navegável: `index.html`. Catálogo: `componentes.html`.
-Escopo: visão do consumidor, V1A do doc 07.1 (telas TL-001 a TL-015). Sem pagamento de pedido.
+Versão 0.2, aguardando aprovação. Protótipo navegável: `index.html`. Catálogo: `componentes.html`. Feedback do Dani (02/12/2026): `feedback-dani-2026-12-02.md`.
+Escopo: visão do consumidor, V1A do doc 07.1 (telas TL-001 a TL-015, mais 005b, 006a e 006b). Sem pagamento de pedido.
+
+Mudanças da v0.2: agenda do fornecedor na solicitação (sem campo de data livre), celular fora da solicitação (conversa pelo app, acompanhada pelo Vini), busca conversada, dois inícios (Escritório e Clássico) e modo visitante com preço oculto.
 
 ## Princípios
 
 1. **Leve e rápido.** Uma família de fonte (2 pesos), zero libs de UI, animações com `Animated` nativo, sem blur.
 2. **Identidade do Vini.** O assistente é o centro do Início. Glow ciano/magenta no tema escuro; escritório como fundo do Início e da entrada.
 3. **Uma mão, polegar.** Navegação por 4 abas no rodapé, ações principais na barra inferior, alvo de toque ≥ 48dp.
-4. **Honesto sobre dinheiro.** Nada é cobrado no app. Toda tela de pedido diz que pagamento e entrega são combinados com o fornecedor.
+4. **Honesto sobre dinheiro.** Nada é cobrado no app (V1A). Toda tela de pedido diz que nada é cobrado. O texto sobre quem combina pagamento e entrega está pendente de decisão do Dani (pagamento pelo sistema e entregador Vitrinei são V1B).
 5. **Sem tela morta.** Toda lista tem estado de carregando, vazio, erro e offline (`telas/16-estados.html`).
 
 ## Tokens
@@ -64,11 +66,15 @@ Regras:
 ```
 Raiz
 ├─ Entrada (sem sessão): 001 Boas-vindas → 003 Login ↔ 002 Cadastro, 004 Recuperar
-└─ App (abas): Início (005 → 006) | Buscar (007 → 008) | Favoritos (012) | Perfil (015)
-   Empilhadas: 009 Produto, 010 Serviço, 011 Vitrine, 013 Carrinho, 014 Solicitação → 014b Enviada
+└─ App (abas): Início (005 Escritório ou 005b Clássico → 006 → 006a) | Buscar (007 → 006/008) | Favoritos (012) | Perfil (015)
+   Empilhadas: 009 Produto, 010 Serviço, 011 Vitrine, 013 Carrinho, 014 Solicitação → 014b Enviada → 006b Conversa com o fornecedor
 ```
 
-- Dá para navegar **sem conta**. O login é exigido só para enviar a solicitação (014) e guardar favoritos na conta; o carrinho e os favoritos locais sobrevivem ao login.
+- **Visitante** (sem conta) entra e navega tudo, mas sem preços (`R$ ••,••`); favoritar, adicionar, continuar e solicitar abrem um painel do Vini pedindo a conta. O Vini age como vendedor da assinatura. Quem tem conta vê preços e executa.
+- **Dois inícios, uma escolha em Perfil:** Escritório (cena do Vini em tela cheia, botões flutuantes, microfone) e Clássico (marketplace: cartão do Vini com Falar e Buscar, categorias, mais procurados). A aba Início abre o escolhido; o Vini pode sugerir a troca na conversa.
+- **Busca por conversa:** termo ambíguo ("salgado") vira pergunta do Vini com opções clicáveis e saídas livres; o resultado mostra o que mais se encaixa e depois o segmento.
+- **Comunicação só pelo app:** o fornecedor não vê o celular. O Vini acompanha a conversa (006b) e chama o atendimento humano quando preciso.
+- **Data:** só se escolhe entre as opções da agenda do fornecedor. O Vini sugere a data que junta mais itens; item urgente vai na primeira data possível.
 - O carrinho de intenção aparece como ícone com contador no cabeçalho de Início, Resultados e Favoritos.
 - Voltar do 014b leva ao Início, não à tela anterior.
 

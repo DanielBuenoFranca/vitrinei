@@ -1,21 +1,21 @@
 <!doctype html>
-<!-- @resumo: Mapa do desenho do app Vitrinei (consumidor, V1A): fluxo de navegacao, lista das telas TL-001 a TL-015 e estados, links para o catalogo de componentes e para o DESIGN.md. -->
+<!-- @resumo: Mapa do desenho do app Vitrinei (consumidor, V1A, v0.2): fluxo de navegacao, lista das telas TL-001 a TL-015 mais 005b, 006a e 006b, decisoes a validar, links para o catalogo de componentes, o DESIGN.md e o feedback do Dani. -->
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vitrinei App · Desenho</title>
 <link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="app.css"><script src="app.js"></script>
 <style>.mapa a.no{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--c-borda);border-radius:var(--r-md);background:var(--c-superficie);min-height:56px}.mapa a.no:hover{border-color:var(--c-primaria)}.mapa .id{font-size:12px;font-weight:700;color:var(--c-primaria)}.grupo{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:12px}.aba-no{border-left:4px solid var(--c-primaria)}</style></head>
 <body data-doc>
 <div class="doc mapa">
-  <div class="linha gap3"><h1>Vitrinei App · Desenho v0.1</h1><button id="troca-tema" class="btn btn-sec peq auto fim" type="button"></button></div>
-  <p class="suave">Visão do consumidor, escopo V1A. Navegue pelas telas como num celular de 360×760. Tokens em <code>mobile-tokens.json</code>, regras em <a class="prim t-forte" href="DESIGN.md">DESIGN.md</a>, componentes em <a class="prim t-forte" href="componentes.html">componentes.html</a>.</p>
+  <div class="linha gap3"><h1>Vitrinei App · Desenho v0.2</h1><button id="troca-tema" class="btn btn-sec peq auto fim" type="button"></button></div>
+  <p class="suave">Visão do consumidor, escopo V1A. Navegue pelas telas como num celular de 360×760. Tokens em <code>mobile-tokens.json</code>, regras em <a class="prim t-forte" href="DESIGN.md">DESIGN.md</a>, componentes em <a class="prim t-forte" href="componentes.html">componentes.html</a>, feedback do Dani em <a class="prim t-forte" href="feedback-dani-2026-12-02.md">feedback-dani-2026-12-02.md</a>. Em cada tela, a bancada tem a chave <b>Visitante</b> (preços ocultos) e o estilo do início escolhe-se em Perfil.</p>
 
   <section><h2>Fluxo</h2>
     <pre class="cartao" style="padding:16px;overflow:auto;font-size:13px;line-height:1.6">Entrada ──► 001 Boas-vindas ──► 003 Login ◄──► 002 Cadastro
                  │                   └─► 004 Recuperar senha
                  └─► Explorar sem conta ─┐
                                          ▼
- ┌─ Início (005 Vini ─ 006 Conversa) ─ Buscar (007 ─ 008 Resultados) ─ Favoritos (012) ─ Perfil (015) ─┐
- └──────────────► 009 Produto │ 010 Serviço │ 011 Vitrine ──► 013 Carrinho de intenção ──► 014 Solicitação ──► 014b Enviada
-                                                                       (exige login; sem conta volta ao 003 e retoma)</pre></section>
+ ┌─ Início (005 Escritório ou 005b Clássico ─ 006 Conversa ─ 006a Resposta) ─ Buscar (007 ─ 006 / 008) ─ Favoritos (012) ─ Perfil (015) ─┐
+ └──────────────► 009 Produto │ 010 Serviço │ 011 Vitrine ──► 013 Carrinho (datas sugeridas) ──► 014 Solicitação ──► 014b Enviada ──► 006b Conversa com o fornecedor
+                                                                       (visitante: painel do Vini pede a conta)</pre></section>
 
   <section><h2>Telas</h2>
     <div class="grupo">
@@ -24,7 +24,10 @@
       <a class="no" href="telas/03-login.html"><span class="id">TL-003</span>Login</a>
       <a class="no" href="telas/04-recuperar.html"><span class="id">TL-004</span>Recuperar senha</a>
       <a class="no aba-no" href="telas/05-vini.html"><span class="id">TL-005 · aba Início</span>Escritório do Vini</a>
+      <a class="no aba-no" href="telas/05b-inicio-classico.html"><span class="id">TL-005b · aba Início</span>Início clássico (marketplace)</a>
       <a class="no" href="telas/06-conversas.html"><span class="id">TL-006</span>Conversa com o Vini</a>
+      <a class="no" href="telas/06a-conversas-resposta.html"><span class="id">TL-006a</span>Resposta do Vini</a>
+      <a class="no" href="telas/06b-conversa-fornecedor.html"><span class="id">TL-006b</span>Conversa com o fornecedor</a>
       <a class="no aba-no" href="telas/07-busca.html"><span class="id">TL-007 · aba Buscar</span>Pesquisa</a>
       <a class="no" href="telas/08-resultados.html"><span class="id">TL-008</span>Resultados e filtros</a>
       <a class="no" href="telas/09-produto.html"><span class="id">TL-009</span>Detalhe do produto</a>
@@ -41,12 +44,14 @@
   <section><h2>Decisões de desenho a validar</h2>
     <table>
       <tr><th>#</th><th>Decisão</th><th>Por quê</th></tr>
-      <tr><td>1</td><td>Navegar sem conta; login só para enviar solicitação</td><td>Reduz atrito e segue o doc 07.1 (solicitação exige consumidor autenticado).</td></tr>
+      <tr><td>1</td><td>Visitante navega tudo, sem preços e sem executar; o Vini pede a conta ao favoritar, adicionar ou solicitar</td><td>Pedido do Dani: o público é a vitrine de venda da assinatura e deve deixar o visitante curioso. Substitui "login só para enviar".</td></tr>
       <tr><td>2</td><td>Tema padrão Espacial (escuro), com Comercial (claro) nas preferências</td><td>Mantém a identidade do Vini. A web deixa o padrão do celular em aberto (A13).</td></tr>
-      <tr><td>3</td><td>Cada fornecedor do carrinho vira uma solicitação</td><td>Sem pagamento na V1A, a conversa comercial é com um fornecedor por vez.</td></tr>
+      <tr><td>3</td><td>Cada fornecedor do carrinho vira uma solicitação, com data da agenda dele</td><td>O Vini sugere a data que junta mais itens; urgente na primeira possível. A conversa é pelo app, sem celular.</td></tr>
       <tr><td>4</td><td>Uma só família tipográfica (Plus Jakarta Sans, 400 e 700)</td><td>A web mistura três; no app, uma só deixa o APK leve.</td></tr>
       <tr><td>5</td><td>Sem blur (vidro vira superfície translúcida)</td><td>Blur nativo exige dependência e pesa no Android de entrada.</td></tr>
       <tr><td>6</td><td>Voz na busca e no Vini (MVP-007, P1)</td><td>Entra se a dependência de voz for aceita; o desenho já prevê o botão.</td></tr>
+      <tr><td>7</td><td>Dois inícios (Escritório e Clássico), escolha em Perfil</td><td>Atende o público jovem e o menos tecnológico; o Vini pode sugerir a troca.</td></tr>
+      <tr><td>8</td><td>Pagamento por saldo/Pix/crediário e entregador Vitrinei fora da V1A</td><td>Ficam no backlog (feedback-dani-2026-12-02.md); o texto de pagamento da solicitação está pendente.</td></tr>
     </table></section>
 </div>
 </body></html>

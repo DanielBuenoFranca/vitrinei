@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- @resumo: Tela TL-006a do desenho do app: segunda etapa da conversa com o Vini apos a pergunta de contexto: mostra primeiro o que melhor se encaixa, depois outras opcoes do segmento, e oferece trocar o estilo do inicio (Escritorio ou Classico). -->
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conversa com o Vini</title>
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../app.css"><script src="../app.js"></script></head>
+<body data-id="TL-006a" data-nome="Conversa com o Vini · resposta" data-aba="inicio" data-raiz="../index.html">
+<header class="cab">
+  <a class="btn-icone" href="06-conversas.html" aria-label="Voltar"><i data-i="back"></i></a>
+  <div class="avatar vini"><img src="../assets/vini.png" alt=""></div>
+  <div style="flex:1"><div class="t-forte">Vini</div><div class="t-leg suave">Seu assistente de compras</div></div>
+  <button class="btn-icone" aria-label="Histórico de conversas"><i data-i="sliders"></i></button>
+</header>
+<main class="tela pad pilha gap3" style="padding-top:var(--s-2);padding-bottom:var(--s-4)">
+  <div class="balao eu">Salgado de festa, para 30 pessoas no sábado</div>
+  <div class="balao vini">Boa! Para 30 pessoas, uns 150 salgados pequenos costumam bastar. Estas opções combinam melhor com o que você pediu:</div>
+  <div class="pilha gap2">
+    <a class="cartao item" href="09-produto.html" style="padding:var(--s-3)"><div class="foto miniatura"><i data-i="image"></i></div><div class="txt"><div class="tit">Coxinha de frango, cento</div><div class="t-leg suave">Sabor da Vó Salgados</div><div class="t-forte prim">R$ 89,00</div></div><i data-i="chevron"></i></a>
+    <a class="cartao item" href="09-produto.html" style="padding:var(--s-3)"><div class="foto miniatura"><i data-i="image"></i></div><div class="txt"><div class="tit">Kit festa 100 salgados</div><div class="t-leg suave">Congelados do Zé</div><div class="t-forte prim">R$ 75,00</div></div><i data-i="chevron"></i></a>
+  </div>
+  <div class="balao vini">Outras opções em salgados, caso queira comparar:</div>
+  <div class="pilha gap2">
+    <a class="cartao item" href="09-produto.html" style="padding:var(--s-3)"><div class="foto miniatura"><i data-i="image"></i></div><div class="txt"><div class="tit">Pão de queijo congelado 1 kg</div><div class="t-leg suave">Sabor da Vó Salgados</div><div class="t-forte prim">R$ 34,90</div></div><i data-i="chevron"></i></a>
+  </div>
+  <div class="chips" style="padding:2px 0">
+    <a class="chip" href="08-resultados.html">Ver todos os salgados</a>
+    <a class="chip" href="10-servico.html">Prefiro buffet</a>
+  </div>
+  <div class="balao vini">Quer que o app abra direto na busca, num visual mais simples? Você pode trocar quando quiser em Perfil.</div>
+  <div class="chips" style="padding:2px 0"><button class="chip" type="button" data-pref="vit-app-inicio" data-val="classico">Sim, visual clássico</button><button class="chip" type="button" data-pref="vit-app-inicio" data-val="escritorio">Prefiro o escritório</button></div>
+</main>
+<footer class="barra-acao">
+  <div class="entrada busca" style="flex:1"><input placeholder="Escreva sua pergunta" aria-label="Mensagem para o Vini"></div>
+  <button class="btn-icone" aria-label="Falar" style="background:var(--c-superficie-alt)"><i data-i="mic"></i></button>
+  <button class="btn-icone" aria-label="Enviar" style="background:var(--c-primaria);color:var(--c-sobre-primaria)"><i data-i="send"></i></button>
+</footer>
+</body></html>

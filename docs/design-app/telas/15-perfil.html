@@ -13,7 +13,11 @@
   </section>
   <section class="cartao">
     <div class="item"><i data-i="sun"></i><span class="txt tit">Aparência</span></div>
-    <div class="chips" style="padding:0 var(--s-4) var(--s-4)"><button class="chip on" onclick="localStorage.setItem('vit-app-tema','espacial');location.reload()">Espacial (escuro)</button><button class="chip" onclick="localStorage.setItem('vit-app-tema','comercial');location.reload()">Comercial (claro)</button></div>
+    <div class="chips" style="padding:0 var(--s-4) var(--s-4)"><button class="chip" type="button" data-pref="vit-app-tema" data-val="espacial">Espacial (escuro)</button><button class="chip" type="button" data-pref="vit-app-tema" data-val="comercial">Comercial (claro)</button></div>
+  </section>
+  <section class="cartao">
+    <div class="item"><i data-i="home"></i><span class="txt"><span class="tit">Estilo do início</span><span class="t-leg suave" style="display:block">Como o app abre. O Vini também pode sugerir a troca.</span></span></div>
+    <div class="chips" style="padding:0 var(--s-4) var(--s-4)"><button class="chip" type="button" data-pref="vit-app-inicio" data-val="escritorio">Escritório do Vini</button><button class="chip" type="button" data-pref="vit-app-inicio" data-val="classico">Clássico (busca)</button></div>
   </section>
   <section class="cartao">
     <a class="item" href="#"><i data-i="info"></i><span class="txt tit">Ajuda e suporte</span><i data-i="chevron"></i></a>
