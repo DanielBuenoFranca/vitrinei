@@ -1,17 +1,14 @@
 gerado_por: scripts/gerar-indice.mjs (não editar à mão; rode `node scripts/gerar-indice.mjs`)
 descricao: "Mapa do código do Vitrinei. Uma linha por arquivo ou pasta. Listas separadas por \";\". depende = outras features importadas. tabelas = tabelas do banco (.from), rpc:<função SQL> e fn:<edge function> usadas. Resumo vazio = arquivo ainda sem @resumo."
-total: 150
-modulos[150]{caminho,tipo,resumo,depende,tabelas}:
+total: 147
+modulos[147]{caminho,tipo,resumo,depende,tabelas}:
   .githooks/commit-msg,infra,"Hook commit-msg do git (ativo por core.hooksPath): acrescenta o trailer Co-Authored-By de MarcalSPedro via scripts/hooks/commit-msg.mjs.",,
   .githooks/pre-commit,infra,"Hook pre-commit do git (ativo por core.hooksPath): regenera o INDICE.toon e bloqueia arquivo novo sem @resumo, via scripts/hooks/pre-commit.mjs.",,
   .github/workflows/ci.yml,infra,"CI do GitHub Actions: índice em dia, typecheck, lint (não bloqueante até zerar o baseline), testes e build a cada PR para a main (a hml não tem CI por enquanto).",,
   Dockerfile,infra,"Imagem Docker do frontend em 4 estágios: deps, dev (Vite com hot reload na 8080), build (VITE_* por ARG) e prod (nginx servindo dist com fallback SPA).",,
   docker-compose.yml,infra,"Compose do frontend: serviço web (Vite com hot reload, porta 8080) e web-prod (nginx, profile preview, porta 8081). O Supabase local sobe pela CLI (npm run local:up).",,
-  docs/INDICE.toon,docs,"Índice dos documentos de produto, decisões e planos (mantido à mão, com sinônimos). Consulte depois deste índice quando a pergunta for de produto ou de plano.",,
   nginx.conf,infra,"Config do nginx do container prod: fallback SPA para o BrowserRouter, cache longo em /assets e index.html sem cache.",,
   scripts/gerar-indice.mjs,infra,"Gera o INDICE.toon da raiz (mapa do código: arquivo, tipo, resumo, dependências entre features e tabelas usadas).",,fn:x;rpc:x;x
-  scripts/guia/extrair_dados.py,infra,"Gera public/guia/js/data/*.js a partir dos 8 documentos do Daniel (PDF e DOCX) e confere cada catalogo com a contagem declarada no proprio documento (guia /guia).",,
-  scripts/guia/extrair_texto.py,infra,"Le PDF e DOCX em linhas de texto normalizadas (colunas de tabela separadas por ' | '); usado por extrair_dados.py do guia /guia.",,
   scripts/hooks/claude-sessao.mjs,infra,"Hook SessionStart do Claude Code: lembra as regras do time (ler INDICE.toon primeiro, atualizar o índice, trailer de co-autor) e avisa se o índice está velho.",,
   scripts/hooks/commit-msg.mjs,infra,"Hook commit-msg do git: garante o trailer Co-Authored-By de MarcalSPedro em todo commit.",,
   scripts/hooks/pre-commit.mjs,infra,"Hook pre-commit do git: regenera o INDICE.toon, inclui no commit e exige @resumo nos arquivos novos.",,
@@ -81,7 +78,7 @@ modulos[150]{caminho,tipo,resumo,depende,tabelas}:
   src/demo/ProcessFlows.tsx,demo,"Demo estática (/processos) com fluxos de processo dos módulos Mini ERP, dropshipping, marketplace e assinaturas, passo a passo e links para /mei e /client; dados fictícios.",,
   src/demo/ServiceManagementDemo.tsx,demo,"Demo de gestão de chamados (/gestao): ordem de serviço do pedido ao pagamento, com despacho de técnico, rastreio e código de validação; dados fictícios.",,
   src/demo/SupportCenterDemo.tsx,demo,"Demo da central de atendimento (/central-atendimento): simula chamado, busca de prestador e cadastro com Vini; lê providers e usa addDynamicEntries; fluxo simulado.",,providers
-  src/features/guia/,feature,"Guia do projeto (`/guia`): rota pública que abre a compilação navegável dos 8 documentos de gestão do Daniel (módulos, regras de negócio, dados, Vini, MVP, pendências). O guia em si é um site estático em `public/guia/` (HTML, CSS e JS puros, gerado por `scripts/guia/extrair_dados.py`); esta feature só redireciona `/guia` para `/guia/index.html`, preservando `?` e `#`. Detalhes em `docs/planos/gestao-29-11/README.md`.",,
+  src/features/guia/,feature,"Guia do projeto (`/guia`): rota pública que abre a compilação navegável dos 8 documentos de gestão do Daniel (módulos, regras de negócio, dados, Vini, MVP, pendências). O guia em si é um site estático em `public/guia/` (HTML, CSS e JS puros), uma cópia publicada da pasta `guia/` do repo `vitrinei-conhecimento`, onde fica o gerador (`scripts/guia/extrair_dados.py`) e as fontes; esta feature só redireciona `/guia` para `/guia/index.html`, preservando `?` e `#`. Detalhes em `planos/gestao-29-11/README.md` do `vitrinei-conhecimento`.",,
   src/features/guia/GuiaPage.tsx,pagina,"Rota /guia: leva ao guia estático do projeto (public/guia/index.html) preservando ?query e #âncora (ex.: /guia#RN-115); sem Supabase.",,
   src/features/guia/index.ts,publico,"API pública da feature guia: página da rota /guia (redireciona para o guia estático em public/guia).",,
   src/features/subscription/,feature,"Assinaturas e planos (Bronze, Prata, Ouro) e, depois, checkout e pedidos. Fronteira reservada: `src/pages/SubscriptionPage.tsx` e `hooks/useSubscriptionPlans.ts` ainda não foram migrados para cá porque tocam em cobrança e só migram depois da Fase 1 de segurança (`docs/planos/seguranca.md`).",,

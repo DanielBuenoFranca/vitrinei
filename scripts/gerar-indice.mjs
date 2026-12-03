@@ -176,14 +176,6 @@ function montar() {
     linhas.push({ caminho: g.caminho, tipo: g.tipo, resumo: `${g.resumo} (${n} arquivos)`, depende: "", tabelas: "" });
   }
 
-  linhas.push({
-    caminho: "docs/INDICE.toon",
-    tipo: "docs",
-    resumo: "Índice dos documentos de produto, decisões e planos (mantido à mão, com sinônimos). Consulte depois deste índice quando a pergunta for de produto ou de plano.",
-    depende: "",
-    tabelas: "",
-  });
-
   linhas.sort((a, b) => (a.caminho < b.caminho ? -1 : a.caminho > b.caminho ? 1 : 0));
 
   const corpo = linhas
