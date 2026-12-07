@@ -41,6 +41,8 @@ const SupportCenterDemo = lazy(() => import("./demo/SupportCenterDemo.tsx"));
 const AdminPanel = lazy(() => import("./pages/AdminPanel.tsx"));
 const ProviderStorefront = lazy(() => import("./pages/ProviderStorefront.tsx"));
 const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage.tsx"));
+const LoginPage = lazy(() => import("@/features/auth").then((m) => ({ default: m.LoginPage })));
+const ForgotPasswordPage = lazy(() => import("@/features/auth").then((m) => ({ default: m.ForgotPasswordPage })));
 const ReferralLanding = lazy(() => import("./pages/ReferralLanding.tsx"));
 const WalletPage = lazy(() => import("./pages/WalletPage.tsx"));
 const SubscriptionPage = lazy(() => import("./pages/SubscriptionPage.tsx"));
@@ -110,6 +112,8 @@ const App = () => {
         <CartBar />
         <Routes>
           <Route path="/auth" element={<AuthPage />} />
+          <Route path="/login" element={<LazyRoute><LoginPage /></LazyRoute>} />
+          <Route path="/esqueci-senha" element={<LazyRoute><ForgotPasswordPage /></LazyRoute>} />
           <Route path="/reset-password" element={<LazyRoute><ResetPasswordPage /></LazyRoute>} />
           <Route path="/convite/:code" element={<LazyRoute><ReferralLanding /></LazyRoute>} />
           <Route path="/" element={<ForceResetGuard><ViniHome /></ForceResetGuard>} />

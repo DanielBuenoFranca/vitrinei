@@ -19,6 +19,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Upload, X, ImageIcon, Loader2, ShoppingCart, Wrench, Shuffle, Shield, Crown } from 'lucide-react';
 import { maskPhone, maskCPFCNPJ, unmask, maskCEP, lookupCep, geocodeAddress } from '@/lib/masks';
+import { PasswordField, PasswordChecklist, isPasswordStrong } from '@/features/auth';
 import { useSubscriptionPlans } from '@/hooks/useSubscriptionPlans';
 
 type AppRole = 'master' | 'admin' | 'provider' | 'client' | 'mixed';
@@ -313,7 +314,7 @@ export function UserForm({ open, onClose, onSaved, profile, currentRoles, curren
   const validateBeforeSave = async (): Promise<string | null> => {
     if (!name.trim()) return 'Nome é obrigatório';
     if (!isEdit && !email.trim()) return 'E-mail é obrigatório';
-    if (!isEdit && password.length < 6) return 'Senha deve ter no mínimo 6 caracteres';
+    if (!isEdit && !isPasswordStrong(password)) return 'A senha temporária não atende aos requisitos (8+ caracteres, maiúscula, minúscula, número e especial)';
 
     if (isProviderRole) {
       if (selectedSegments.length === 0) return 'Selecione ao menos um segmento';
@@ -383,8 +384,7 @@ export function UserForm({ open, onClose, onSaved, profile, currentRoles, curren
         }
         userId = data.user_id;
 
-        // Marcamos como não ativado para exigir ativação no primeiro login
-        await supabase.from('profiles').update({ is_activated: false }).eq('user_id', userId);
+        // create-user já cria o perfil ativo e exige troca da senha temporária no primeiro acesso.
 
         // Aplica papel administrativo se solicitado na criação
         if (adminLevel !== 'none' && userId) {
@@ -633,9 +633,17 @@ export function UserForm({ open, onClose, onSaved, profile, currentRoles, curren
               <Input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="email@exemplo.com" disabled={isEdit && !!currentEmail && false} />
             </div>
             {!isEdit && (
-              <div>
-                <Label>Senha *</Label>
-                <Input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Mínimo 6 caracteres" />
+              <div className="space-y-2">
+                <PasswordField
+                  label="Senha temporária"
+                  name="temporary-password"
+                  autoComplete="new-password"
+                  required
+                  hint="O usuário troca esta senha no primeiro acesso."
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                />
+                <PasswordChecklist password={password} />
               </div>
             )}
             <div>

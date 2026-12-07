@@ -30,6 +30,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { reloadDynamicEntries } from '@/data/searchData';
 import { Textarea } from '@/components/ui/textarea';
 import { maskPhone, maskCPFCNPJ } from '@/lib/masks';
+import { CreateUserForm, generateTemporaryPassword } from '@/features/auth';
 import { CampaignForm } from '@/components/admin/CampaignForm';
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription,
@@ -160,12 +161,6 @@ const AdminPanel = () => {
 
   // New user form
   const [newUserDialog, setNewUserDialog] = useState(false);
-  const [newUserEmail, setNewUserEmail] = useState('');
-  const [newUserPassword, setNewUserPassword] = useState('');
-  const [newUserName, setNewUserName] = useState('');
-  const [newUserPhone, setNewUserPhone] = useState('');
-  const [newUserRole, setNewUserRole] = useState<string>('client');
-  const [creatingUser, setCreatingUser] = useState(false);
 
   // Reset password dialog
   const [resetPwdDialog, setResetPwdDialog] = useState<{ open: boolean; userId: string; userName: string }>({ open: false, userId: '', userName: '' });
@@ -339,47 +334,11 @@ const AdminPanel = () => {
     fetchUsers();
   };
 
-  const handleCreateUser = async () => {
-    if (!newUserEmail || !newUserPassword || !newUserRole) {
-      toast.error('Preencha email, senha e perfil');
-      return;
-    }
-    if (newUserPassword.length < 6) {
-      toast.error('Senha deve ter no mínimo 6 caracteres');
-      return;
-    }
-    setCreatingUser(true);
-    try {
-      const { data, error } = await supabase.functions.invoke('create-user', {
-        body: {
-          email: newUserEmail.trim(),
-          password: newUserPassword,
-          name: newUserName.trim() || undefined,
-          phone: newUserPhone.trim() || undefined,
-          role: newUserRole,
-        },
-      });
-      if (error || data?.error) {
-        toast.error('Erro: ' + (data?.error || error?.message || 'desconhecido'));
-      } else {
-        const newUserId = data.user_id;
-        
-        // Marcamos como não ativado e salvamos a senha temporária como código de ativação
-        await supabase.from('profiles').update({ 
-          is_activated: false,
-          activation_code: newUserPassword,
-          status: 'lead'
-        }).eq('user_id', newUserId);
-
-        toast.success('Usuário criado e pronto para o primeiro acesso!');
-        setNewUserDialog(false);
-        setNewUserEmail(''); setNewUserPassword(''); setNewUserName(''); setNewUserPhone(''); setNewUserRole('client');
-        fetchUsers();
-      }
-    } catch (e: any) {
-      toast.error('Erro ao criar usuário');
-    }
-    setCreatingUser(false);
+  // A criação (e a validação da senha) acontece no CreateUserForm via create-user; aqui só atualiza a tela.
+  const handleUserCreated = () => {
+    toast.success('Usuário criado. No primeiro acesso ele precisará trocar a senha temporária.');
+    setNewUserDialog(false);
+    fetchUsers();
   };
 
   const openEditUser = (profile: any) => {
@@ -473,7 +432,7 @@ const AdminPanel = () => {
       setActivatingUser(userId);
       try {
         // 1) Cria a conta auth com senha temporária + defaults (Perfil=Misto p/ leads importados)
-        const tmpPwd = `Tmp${Math.random().toString(36).slice(2, 10)}!`;
+        const tmpPwd = generateTemporaryPassword();
         const { data: createRes, error: createErr } = await supabase.functions.invoke('create-user', {
           body: {
             email: refEmail,
@@ -489,10 +448,9 @@ const AdminPanel = () => {
         }
         const newUserId = createRes.user_id;
 
-        // Marcamos como não ativado e salvamos a senha temporária
-        await supabase.from('profiles').update({ 
+        // Lead aguarda o pagamento: volta a lead (create-user cria o perfil ativo). A senha temporária não é gravada.
+        await supabase.from('profiles').update({
           is_activated: false,
-          activation_code: tmpPwd,
           status: 'lead'
         }).eq('user_id', newUserId);
 
@@ -1981,56 +1939,7 @@ const AdminPanel = () => {
               Cadastre manualmente um novo usuário e atribua um perfil de acesso.
             </DialogDescription>
           </DialogHeader>
-          <div className="space-y-4">
-            <div>
-              <label className="text-sm font-medium mb-1.5 block">Nome</label>
-              <Input value={newUserName} onChange={e => setNewUserName(e.target.value)} placeholder="Nome do usuário" />
-            </div>
-            <div>
-              <label className="text-sm font-medium mb-1.5 block">E-mail *</label>
-              <Input type="email" value={newUserEmail} onChange={e => setNewUserEmail(e.target.value)} placeholder="email@exemplo.com" />
-            </div>
-            <div>
-              <label className="text-sm font-medium mb-1.5 block">Senha *</label>
-              <Input type="password" value={newUserPassword} onChange={e => setNewUserPassword(e.target.value)} placeholder="Mínimo 6 caracteres" />
-            </div>
-            <div>
-              <label className="text-sm font-medium mb-1.5 block">Telefone</label>
-              <Input value={newUserPhone} onChange={e => setNewUserPhone(maskPhone(e.target.value))} placeholder="(00) 00000-0000" />
-            </div>
-            <div>
-              <label className="text-sm font-medium mb-1.5 block">Perfil de Acesso *</label>
-              <div className="grid grid-cols-2 gap-2">
-                {[
-                  { id: 'client', label: 'Comprador', icon: ShoppingCart },
-                  { id: 'provider', label: 'Prestador', icon: Wrench },
-                  { id: 'mixed', label: 'Bônus Extra (Prestador+Comprador)', icon: Shuffle },
-                  { id: 'admin', label: 'Admin', icon: Shield },
-                ].map(opt => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setNewUserRole(opt.id)}
-                    className={`p-2 rounded-lg border text-center transition-all flex items-center gap-2 ${
-                      newUserRole === opt.id
-                        ? 'border-primary bg-primary/10 ring-2 ring-primary/30'
-                        : 'border-border hover:border-primary/40'
-                    }`}
-                  >
-                    <opt.icon className={`w-4 h-4 ${newUserRole === opt.id ? 'text-primary' : 'text-muted-foreground'}`} />
-                    <span className="text-xs font-medium">{opt.label}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setNewUserDialog(false)}>Cancelar</Button>
-            <Button onClick={handleCreateUser} disabled={creatingUser}>
-              {creatingUser && <Loader2 className="h-4 w-4 mr-1 animate-spin" />}
-              Criar Usuário
-            </Button>
-          </DialogFooter>
+          <CreateUserForm onCreated={handleUserCreated} onCancel={() => setNewUserDialog(false)} />
         </DialogContent>
       </Dialog>
       {/* Reset Password Dialog */}

@@ -1,9 +1,26 @@
-// @resumo: Edge function create-user (so Master): cria usuario no Auth com e-mail confirmado, role em user_roles, profile e PIN de ativacao em user_activations; chamada pelo AdminPanel e UserForm.
+// @resumo: Edge function create-user (so Master): valida senha (politica unica) e role permitida, cria usuario no Auth com e-mail confirmado e must_reset_password, role em user_roles, profile ativo e PIN em user_activations; nao grava a senha no profile; chamada pelo CreateUserForm (AdminPanel) e UserForm.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
+}
+
+// Papéis que o Master pode atribuir. Mantenha em sincronia com src/features/auth/lib/roles.ts.
+const ALLOWED_ROLES = ['client', 'provider', 'mixed', 'admin', 'master']
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+// Política única de senha. Mantenha em sincronia com src/features/auth/lib/password.ts.
+function checkPasswordPolicy(password: unknown): string[] {
+  const p = typeof password === 'string' ? password : ''
+  const problems: string[] = []
+  if (p.length < 8) problems.push('mínimo de 8 caracteres')
+  if (!/[A-Z]/.test(p)) problems.push('uma letra maiúscula')
+  if (!/[a-z]/.test(p)) problems.push('uma letra minúscula')
+  if (!/[0-9]/.test(p)) problems.push('um número')
+  if (!/[^A-Za-z0-9]/.test(p)) problems.push('um caractere especial')
+  return problems
 }
 
 function respond(ok: boolean, payload: Record<string, unknown>, status = 200) {
@@ -63,12 +80,26 @@ Deno.serve(async (req) => {
       return respond(false, { error: 'email, password e role são obrigatórios' }, 400)
     }
 
-    // Create user via admin API — auto-confirm email since master is creating
+    if (typeof email !== 'string' || !EMAIL_PATTERN.test(email.trim())) {
+      return respond(false, { error: 'E-mail inválido' }, 400)
+    }
+
+    if (typeof role !== 'string' || !ALLOWED_ROLES.includes(role)) {
+      return respond(false, { error: 'Perfil (role) inválido' }, 400)
+    }
+
+    const passwordProblems = checkPasswordPolicy(password)
+    if (passwordProblems.length > 0) {
+      return respond(false, { error: `Senha fora da política: ${passwordProblems.join('; ')}` }, 400)
+    }
+
+    // Create user via admin API — auto-confirm email since master is creating.
+    // must_reset_password: o primeiro acesso com a senha temporária exige trocar a senha (ForceResetGuard).
     const { data: newUser, error: createErr } = await supabase.auth.admin.createUser({
-      email,
+      email: email.trim(),
       password,
       email_confirm: true,
-      user_metadata: { full_name: name || email.split('@')[0] },
+      user_metadata: { full_name: name || email.split('@')[0], must_reset_password: true },
     })
 
     if (createErr) {
@@ -90,15 +121,19 @@ Deno.serve(async (req) => {
         .eq('user_id', newUser.user.id)
         .maybeSingle()
 
+      // Conta criada pelo Master nasce ativa (sem passar por lead/paywall). A senha temporária
+      // nunca é gravada no perfil: quem a conhece é o Master, e o usuário a troca no primeiro acesso.
       if (!existingProfile) {
         await supabase.from('profiles').insert({
           user_id: newUser.user.id,
           display_name: name || email.split('@')[0],
           phone: phone || null,
+          is_activated: true,
+          status: 'active',
         })
       } else {
         // Update with provided info
-        const updates: Record<string, string | null> = {}
+        const updates: Record<string, string | boolean | null> = { is_activated: true, status: 'active' }
         if (name) updates.display_name = name
         if (phone) updates.phone = phone
         if (Object.keys(updates).length > 0) {
@@ -114,7 +149,7 @@ Deno.serve(async (req) => {
       
       await supabase.from('user_activations').insert({
         user_id: newUser.user.id,
-        email: email,
+        email: email.trim(),
         code: pin
       })
     }

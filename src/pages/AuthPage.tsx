@@ -1,6 +1,6 @@
 // @resumo: Tela de login e cadastro (/auth): perfil client/provider/mixed, validação CPF/CNPJ, código de ativação, indicação (ref), recuperação de senha, carteira e plano.
 import { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { useConversion } from '@/contexts/ConversionContext';
@@ -764,6 +764,9 @@ const AuthPage = () => {
               {loading ? 'Entrando...' : 'Entrar'}
             </Button>
             <Button variant="link" className="w-full text-xs" onClick={() => setResetMode(true)}>Esqueci minha senha</Button>
+            <Button variant="link" asChild className="w-full text-xs">
+              <Link to="/login">Usar a nova tela de login</Link>
+            </Button>
           </TabsContent>
 
           <TabsContent value="signup" className="space-y-3 mt-3">
